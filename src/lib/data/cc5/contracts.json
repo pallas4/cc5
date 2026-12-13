@@ -1,0 +1,470 @@
+{
+	"level_crisis_v2_05-01": {
+		"source": "https://arknights.wikiru.jp/?イベント193_危機契約BATTLEPLAN＃5 (試験指標一覧, 敵に関係する指標とコスト回復速度の指標)",
+		"groups": [
+			{
+				"name": "欠損",
+				"note": "孤軍奮闘I〜IIIはどれか1つだけ選択できます",
+				"contracts": [
+					{
+						"id": "kesson_kogun_1",
+						"name": "指令：孤軍奮闘I",
+						"score": 20,
+						"description": "所持コストの自然回復速度-25%",
+						"exclusiveGroup": "kogun",
+						"costRecovery": -0.25
+					},
+					{
+						"id": "kesson_kogun_2",
+						"name": "指令：孤軍奮闘II",
+						"score": 30,
+						"description": "所持コストの自然回復速度-50%",
+						"exclusiveGroup": "kogun",
+						"costRecovery": -0.5
+					},
+					{
+						"id": "kesson_kogun_3",
+						"name": "指令：孤軍奮闘III",
+						"score": 40,
+						"description": "所持コストの自然回復速度-75%",
+						"exclusiveGroup": "kogun",
+						"costRecovery": -0.75
+					}
+				]
+			},
+			{
+				"name": "凶敵",
+				"contracts": [
+					{
+						"id": "kyoteki_koka_1",
+						"name": "増幅：硬化I",
+						"score": 10,
+						"description": "全ての敵の受ける物理ダメージ-25%（同類効果は重複可能）",
+						"unsupported": "物理/術ダメージ別の被ダメージ補正はステータス表に項目がないため反映されません"
+					},
+					{
+						"id": "kyoteki_koka_2",
+						"name": "増幅：硬化II",
+						"score": 15,
+						"description": "全ての敵の受ける物理ダメージ-35%（同類効果は重複可能）",
+						"unsupported": "物理/術ダメージ別の被ダメージ補正はステータス表に項目がないため反映されません"
+					},
+					{
+						"id": "kyoteki_karyoku_1",
+						"name": "増幅：火力I",
+						"score": 20,
+						"description": "全ての敵の攻撃力+40%（同類効果は重複可能）",
+						"effects": [{ "targets": ["ALL"], "mods": [{ "key": "atk", "value": 1.4, "mode": "mul" }] }]
+					},
+					{
+						"id": "kyoteki_karyoku_2",
+						"name": "増幅：火力II",
+						"score": 30,
+						"description": "全ての敵の攻撃力+60%（同類効果は重複可能）",
+						"effects": [{ "targets": ["ALL"], "mods": [{ "key": "atk", "value": 1.6, "mode": "mul" }] }]
+					},
+					{
+						"id": "kyoteki_bogai_1",
+						"name": "増幅：妨害I",
+						"score": 10,
+						"description": "全ての敵の受ける術ダメージ-25%（同類効果は重複可能）",
+						"unsupported": "物理/術ダメージ別の被ダメージ補正はステータス表に項目がないため反映されません"
+					},
+					{
+						"id": "kyoteki_bogai_2",
+						"name": "増幅：妨害II",
+						"score": 15,
+						"description": "全ての敵の受ける術ダメージ-35%（同類効果は重複可能）",
+						"unsupported": "物理/術ダメージ別の被ダメージ補正はステータス表に項目がないため反映されません"
+					}
+				]
+			},
+			{
+				"name": "重圧",
+				"contracts": [
+					{
+						"id": "juatsu_jousho",
+						"name": "特化：叠嶂",
+						"score": 10,
+						"description": "追加の＜抜山＞が出現",
+						"hiddenGroup": "bashan"
+					},
+					{
+						"id": "juatsu_gaisei",
+						"name": "特化：蓋世",
+						"score": 20,
+						"description": "＜抜山＞の攻撃力+90%、最大HP+70%",
+						"effects": [
+							{
+								"targets": ["enemy_10166_tjgdlb"],
+								"mods": [
+									{ "key": "atk", "value": 1.9, "mode": "mul" },
+									{ "key": "hp", "value": 1.7, "mode": "mul" }
+								]
+							}
+						]
+					},
+					{
+						"id": "juatsu_juki",
+						"name": "特化：重器",
+						"score": 10,
+						"description": "＜抜山＞の防御力+50%、術耐性+25、印字によって受けるダメージが20%まで低下",
+						"effects": [
+							{
+								"targets": ["enemy_10166_tjgdlb"],
+								"mods": [
+									{ "key": "def", "value": 1.5, "mode": "mul" },
+									{ "key": "res", "value": 25, "mode": "add" }
+								]
+							}
+						],
+						"unsupported": "印字によるダメージ低下は反映されません"
+					},
+					{
+						"id": "juatsu_gizen",
+						"name": "特化：巍然",
+						"score": 10,
+						"description": "＜抜山＞がスタン、凍結、睡眠、誘導耐性を獲得、重量ランク+2",
+						"effects": [
+							{
+								"targets": ["enemy_10166_tjgdlb"],
+								"mods": [{ "key": "weight", "value": 2, "mode": "add" }]
+							}
+						],
+						"unsupported": "耐性の獲得は反映されません"
+					}
+				]
+			},
+			{
+				"name": "金戈寒兵",
+				"note": "＜操戈＞は「兵」の字から生成される敵で、このシミュレーターでは出現しません（ステータス表のみ変化します）",
+				"contracts": [
+					{
+						"id": "kinka_geigeki",
+						"name": "特化：迎撃",
+						"score": 20,
+						"description": "＜操戈＞の攻撃力+100%、防御力+100%",
+						"effects": [
+							{
+								"targets": ["enemy_10164_tjgxb"],
+								"mods": [
+									{ "key": "atk", "value": 2, "mode": "mul" },
+									{ "key": "def", "value": 2, "mode": "mul" }
+								]
+							}
+						]
+					},
+					{
+						"id": "kinka_kyuko",
+						"name": "特化：急行",
+						"score": 10,
+						"description": "＜操戈＞がブロック不可となる",
+						"unsupported": "ブロック不可は反映されません"
+					},
+					{
+						"id": "kinka_sengi",
+						"name": "環境：戦事影印",
+						"score": 10,
+						"description": "＜「兵」＞が生成する＜操戈＞の数+1",
+						"unsupported": "＜操戈＞の生成はシミュレーター未対応です"
+					},
+					{
+						"id": "kinka_fukko",
+						"name": "特化：覆甲",
+						"score": 10,
+						"description": "＜操戈＞の最大HP+120%",
+						"effects": [
+							{
+								"targets": ["enemy_10164_tjgxb"],
+								"mods": [{ "key": "hp", "value": 2.2, "mode": "mul" }]
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "制限",
+				"contracts": [
+					{
+						"id": "seigen_hatsuboku",
+						"name": "環境：書を成す潑墨",
+						"score": 10,
+						"description": "字枠マスに追加の＜「兵」＞の字が出現",
+						"unsupported": "字枠マスの文字はシミュレーター未対応です"
+					},
+					{
+						"id": "seigen_tairin",
+						"name": "環境：波中の大鱗",
+						"score": 20,
+						"description": "＜餉事＞が防衛ラインに侵入後、直ちに＜浪裏玄跳＞を1体召喚",
+						"unsupported": "防衛ライン侵入時の召喚はシミュレーター未対応です"
+					}
+				]
+			},
+			{
+				"name": "賊乱",
+				"contracts": [
+					{
+						"id": "zokuran_hoki",
+						"name": "特化：贼众蜂起",
+						"score": 10,
+						"description": "追加の＜雲中墨賊・蝕＞が出現",
+						"hiddenGroup": "thief2"
+					},
+					{
+						"id": "zokuran_shuketsu",
+						"name": "特化：悪党集結",
+						"score": 10,
+						"description": "戦場に＜雲中墨賊・蝕＞が3体出現した状態で開始",
+						"hiddenGroup": "thief1"
+					},
+					{
+						"id": "zokuran_yakoi",
+						"name": "特化：夜行衣",
+						"score": 10,
+						"description": "＜雲中墨賊・蝕＞の防御力+70%、術耐性+50",
+						"effects": [
+							{
+								"targets": ["enemy_10169_tjgtsz_2"],
+								"mods": [
+									{ "key": "def", "value": 1.7, "mode": "mul" },
+									{ "key": "res", "value": 50, "mode": "add" }
+								]
+							}
+						]
+					},
+					{
+						"id": "zokuran_dakonshi",
+						"name": "特化：奪魂刺",
+						"score": 20,
+						"description": "＜雲中墨賊・蝕＞の攻撃力+100%",
+						"effects": [
+							{
+								"targets": ["enemy_10169_tjgtsz_2"],
+								"mods": [{ "key": "atk", "value": 2, "mode": "mul" }]
+							}
+						]
+					},
+					{
+						"id": "zokuran_tettan",
+						"name": "特化：鉄胆身",
+						"score": 10,
+						"description": "＜雲中墨賊・蝕＞の最大HP+100%",
+						"effects": [
+							{
+								"targets": ["enemy_10169_tjgtsz_2"],
+								"mods": [{ "key": "hp", "value": 2, "mode": "mul" }]
+							}
+						]
+					},
+					{
+						"id": "zokuran_fuki",
+						"name": "特化：不羈魂",
+						"score": 20,
+						"description": "＜雲中墨賊・蝕＞の最大HP+150%、スタン・凍結・睡眠・誘導耐性を獲得",
+						"effects": [
+							{
+								"targets": ["enemy_10169_tjgtsz_2"],
+								"mods": [{ "key": "hp", "value": 2.5, "mode": "mul" }]
+							}
+						],
+						"unsupported": "耐性の獲得は反映されません"
+					},
+					{
+						"id": "zokuran_tohei",
+						"name": "特化：盗兵鋒",
+						"score": 10,
+						"description": "＜雲中墨賊・蝕＞が文字の回収に成功すると、攻撃力+120%",
+						"unsupported": "文字回収時の強化はシミュレーター未対応です"
+					},
+					{
+						"id": "zokuran_setcho",
+						"name": "特化：窃長巻",
+						"score": 20,
+						"description": "＜雲中墨賊・蝕＞が文字の回収に成功すると、攻撃力+150%、攻撃範囲が拡大",
+						"unsupported": "文字回収時の強化はシミュレーター未対応です"
+					}
+				]
+			},
+			{
+				"name": "招災",
+				"contracts": [
+					{
+						"id": "shosai_juho",
+						"name": "特化：聚宝之术",
+						"score": 20,
+						"description": "戦闘に＜旺財＞が出現し、＜旺財＞の口から銅貨を飛ばす攻撃範囲が1.5倍に拡大",
+						"hiddenGroup": "frog",
+						"unsupported": "＜旺財＞はこの指標でのみ出現し、ステージデータの攻撃範囲が既に1.5倍（2.5→3.75）になっているため、追加の拡大はしていません"
+					},
+					{
+						"id": "shosai_kenro",
+						"name": "特化：堅牢な化物",
+						"score": 10,
+						"description": "＜旺財＞と＜浪裏玄跳＞の防御力+300、重量ランク+2",
+						"effects": [
+							{
+								"targets": ["enemy_10058_cjfrog", "enemy_10168_tjgly"],
+								"mods": [
+									{ "key": "def", "value": 300, "mode": "add" },
+									{ "key": "weight", "value": 2, "mode": "add" }
+								]
+							}
+						]
+					},
+					{
+						"id": "shosai_abare",
+						"name": "特化：暴れ狂う化物",
+						"score": 15,
+						"description": "＜旺財＞と＜浪裏玄跳＞の攻撃力+100%",
+						"effects": [
+							{
+								"targets": ["enemy_10058_cjfrog", "enemy_10168_tjgly"],
+								"mods": [{ "key": "atk", "value": 2, "mode": "mul" }]
+							}
+						]
+					},
+					{
+						"id": "shosai_kaiyu",
+						"name": "環境：回遊の群れ",
+						"score": 20,
+						"description": "追加の＜浪裏玄跳＞が出現",
+						"hiddenGroup": "fish"
+					},
+					{
+						"id": "shosai_gentetsu",
+						"name": "特化：玄鉄の骨",
+						"score": 10,
+						"description": "＜浪裏玄跳＞の重量ランク+3",
+						"effects": [
+							{
+								"targets": ["enemy_10168_tjgly"],
+								"mods": [{ "key": "weight", "value": 3, "mode": "add" }]
+							}
+						]
+					},
+					{
+						"id": "shosai_mokkan",
+						"name": "特化：木簡の食刻",
+						"score": 15,
+						"description": "＜浪裏玄跳＞の攻撃力+100%、<書刀>の影響を受けなくなる",
+						"effects": [
+							{
+								"targets": ["enemy_10168_tjgly"],
+								"mods": [{ "key": "atk", "value": 2, "mode": "mul" }]
+							}
+						],
+						"unsupported": "書刀の無効化は反映されません"
+					},
+					{
+						"id": "shosai_banjaku",
+						"name": "特化：磐石の鱗皮",
+						"score": 10,
+						"description": "＜浪裏玄跳＞の防御力+200、術耐性+30",
+						"effects": [
+							{
+								"targets": ["enemy_10168_tjgly"],
+								"mods": [
+									{ "key": "def", "value": 200, "mode": "add" },
+									{ "key": "res", "value": 30, "mode": "add" }
+								]
+							}
+						]
+					},
+					{
+						"id": "shosai_kyotai",
+						"name": "特化：墨中の巨体",
+						"score": 20,
+						"description": "＜旺財＞と＜浪裏玄跳＞の最大HP+150%、防衛ライン侵入時に減少する耐久値+1、レジストを獲得、必要ブロック数+1",
+						"effects": [
+							{
+								"targets": ["enemy_10058_cjfrog", "enemy_10168_tjgly"],
+								"mods": [
+									{ "key": "hp", "value": 2.5, "mode": "mul" },
+									{ "key": "lifepoint", "value": 1, "mode": "add" }
+								]
+							}
+						],
+						"unsupported": "レジスト・必要ブロック数は反映されません"
+					},
+					{
+						"id": "shosai_bunzetsu",
+						"name": "特化：分舌の術",
+						"score": 10,
+						"description": "＜旺財＞の最大HP+100%、遠距離攻撃の攻撃対象が2体に増加",
+						"effects": [
+							{
+								"targets": ["enemy_10058_cjfrog"],
+								"mods": [{ "key": "hp", "value": 2, "mode": "mul" }]
+							}
+						],
+						"unsupported": "攻撃対象数の増加は反映されません"
+					},
+					{
+						"id": "shosai_chikuzai",
+						"name": "特化：蓄財の術",
+						"score": 10,
+						"description": "＜旺財＞の防御力+80%、銅貨を2枚所持した状態で登場",
+						"effects": [
+							{
+								"targets": ["enemy_10058_cjfrog"],
+								"mods": [{ "key": "def", "value": 1.8, "mode": "mul" }]
+							}
+						],
+						"unsupported": "銅貨の所持数は反映されません"
+					}
+				]
+			},
+			{
+				"name": "応変",
+				"note": "緊急試験区画の攻略で追加される指標です。名称が「（名称不明）」のものはwikiruに名称の記載がありません",
+				"contracts": [
+					{
+						"id": "ohen_eiri",
+						"name": "特化：锐利字迹",
+						"score": 10,
+						"description": "＜挟潮・来＞の最大HP+100%、攻撃力+100%",
+						"effects": [
+							{
+								"targets": ["enemy_10167_tjgsfj_2"],
+								"mods": [
+									{ "key": "hp", "value": 2, "mode": "mul" },
+									{ "key": "atk", "value": 2, "mode": "mul" }
+								]
+							}
+						]
+					},
+					{
+						"id": "ohen_soko",
+						"name": "増幅：装甲I",
+						"score": 10,
+						"description": "全ての敵の防御力+200",
+						"effects": [{ "targets": ["ALL"], "mods": [{ "key": "def", "value": 200, "mode": "add" }] }]
+					},
+					{
+						"id": "ohen_genso",
+						"name": "（名称不明）",
+						"score": 10,
+						"description": "全ての敵の元素耐性・元素損傷耐性+30",
+						"effects": [
+							{
+								"targets": ["ALL"],
+								"mods": [
+									{ "key": "epResistance", "value": 30, "mode": "add" },
+									{ "key": "epDamageResistance", "value": 30, "mode": "add" }
+								]
+							}
+						]
+					},
+					{
+						"id": "ohen_tairyoku",
+						"name": "（名称不明）",
+						"score": 20,
+						"description": "全ての敵の最大HP+60%",
+						"effects": [{ "targets": ["ALL"], "mods": [{ "key": "hp", "value": 1.6, "mode": "mul" }] }]
+					}
+				]
+			}
+		]
+	}
+}

@@ -1,0 +1,3456 @@
+{
+	"lone": {
+		"tooltip": {
+			"zh": ["可被友方单位攻击，且不会受到伤害"],
+			"ja": ["味方に攻撃可能かつダメージを受けない"],
+			"en": ["Can be attacked by friendly units and does not take any damage"]
+		}
+	},
+	"roadblock": {
+		"tooltip": {
+			"zh": ["可改变敌人的行进路线"],
+			"ja": ["敵の進路を変える"],
+			"en": ["Can reroute ground enemies"]
+		}
+	},
+	"allow_ranged": {
+		"tooltip": {
+			"zh": ["可在装置上部署高台干员"],
+			"ja": ["上に高台ユニットが配置可能"],
+			"en": ["Ranged operators can be deployed on this device"]
+		}
+	},
+	"neutral": {
+		"tooltip": {
+			"zh": ["无敌，不可阻挡，不进行攻击"],
+			"ja": ["無敵、ブロックしない、攻撃しない"],
+			"en": ["Invincible, does not block or attack"]
+		}
+	},
+	"self_destruct": {
+		"tooltip": {
+			"zh": ["技能释放后销毁自身"],
+			"ja": ["スキル発動後自滅する"],
+			"en": ["Destroys self after skill usage"]
+		}
+	},
+	"thorn_box": {
+		"value": 40,
+		"tooltip": {
+			"zh": [
+				"受到伤害时，若伤害来源为默认类，则对伤害来源造成相当于本次伤害40%的无来源{true}普通伤害"
+			],
+			"ja": ["受けたダメージの40%で{true}ダメージとして反撃する"],
+			"en": ["Reflect 40% of damage received as {true} damage back to damage source"]
+		}
+	},
+	"sktok_crate": {
+		"skillId": "sktok_crate",
+		"name_zh": "阻挡路线",
+		"name_ja": "進路妨害",
+		"name_en": "Obstruct",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "设置障碍，改变敌人的行进路线\\n<@ba.rem>如果障碍阻挡了敌人，敌人会破坏此障碍</>",
+		"desc_ja": "障害物を設置して敵の進路を変える\n<@ba.rem>障害物が敵をブロックすると、敵に破壊される</>",
+		"desc_en": "Deploy a Roadblock, changing enemies' route\n<@ba.rem>If the Roadblock is deployed on enemies, they will destroy it</>",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0
+			}
+		]
+	},
+	"sktok_emp": {
+		"skillId": "sktok_emp",
+		"name_zh": "EMP爆炸",
+		"name_ja": "電磁パルス",
+		"name_en": "EMP Blast",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "消耗<@ba.vup>10</>点部署费用，立即对周围所有敌人造成攻击力100%的{arts}伤害，并使全部命中目标<ba.stun>晕眩</><@ba.vup>7</>秒",
+		"desc_ja": "コスト<@ba.vup>10</>で使用可能、使用後周囲の敵全員に攻撃力100％の{arts}ダメージを与え、<@ba.vup>{stun}</>秒間<ba.stun>スタン</>させる",
+		"desc_en": "Consumes <@ba.vup>10</> DP to immediately deal 100% of ATK as {arts} damage to all nearby enemies and <ba.stun>Stun</> the targets hit for <@ba.vup>{stun}</> seconds",
+		"rangeId": "x-4",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 5,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+
+	"sktok_sensor": {
+		"skillId": "sktok_sensor",
+		"name_zh": "反隐",
+		"name_ja": "アンチステルス",
+		"name_en": "Detection",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "开启时周围敌方单位的<ba.invisible>隐匿</>效果失效",
+		"desc_ja": "起動後周囲一定範囲内の敵全員の<ba.invisible>ステルス</>状態を無効化する",
+		"desc_en": "Reveals nearby <ba.invisible>Invisible</> enemies when activated",
+		"rangeId": "x-3",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 15,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 20.0
+			}
+		]
+	},
+	"sktok_ballis": {
+		"skillId": "sktok_ballis",
+		"name_zh": "发射弩箭",
+		"name_ja": "射撃",
+		"name_en": "Bolt Launching",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "向前方射出一支弩箭，对碰到的第一名友方干员造成攻击力100%的{phys}伤害",
+		"desc_ja": "前方に向けて矢を射出し、一番最初に命中した味方に攻撃力100%の{phys}ダメージを与える",
+		"desc_en": "Shoots a bolt forwards, dealing 100% ATK as {phys} damage to the first Operator hit",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 5,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_farm": {
+		"skillId": "sktok_farm",
+		"name_zh": "启动！",
+		"name_ja": "アクティベート！",
+		"name_en": "Startup!",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"cost": 20,
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "消耗<@ba.vup><v.cost></>点部署费用，防御力<@ba.vup>+200%</>，法术抗性<@ba.vup>+20</>，每秒回复10点生命，部署干员单位数<@ba.vup>+1</>",
+		"desc_ja": "所持コストを<@ba.vup><v.cost></>消費して次の効果を発動させる：防御力<@ba.vup>+200%</>、術耐性<@ba.vup>+20</>、1秒ごとHPが10回復、配置可能数<@ba.vup>+1</>",
+		"desc_en": "Consume <@ba.vup><v.cost></> DP to activate: DEF <@ba.vup>+200%</>, RES <@ba.vup>+20</>, restores 10 HP per second, and increases Operator Deployment Limit by <@ba.vup>+1</>",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 120,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"farm_1": {
+		"tooltip": {
+			"zh": ["“可部署数量+1”为全局效果，生效后不会因为装置被破坏或技能结束而消失，可叠加。"],
+			"ja": ["最大配置数+1の効果は破壊されても継続する"],
+			"en": ["Deployment Limit +1 effect continues even if Command Terminal is destroyed"]
+		}
+	},
+	"sktok_frosts": {
+		"skillId": "sktok_frosts",
+		"name_zh": "寒潮",
+		"name_ja": "氷結衝撃波",
+		"name_en": "Frigid Tide",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "发射一道寒霜冲击波，使周围友方单位陷入<ba.cold>寒冷</>状态10秒",
+		"desc_ja": "一定時間ごとに、周囲一定範囲内の味方に10秒間<ba.cold>寒冷</>状態を付与する衝撃波を発生する",
+		"desc_en": "Launches a frigid shockwave, inflicting the <ba.cold>Cold</> status to ally units hit for 10 seconds",
+		"rangeId": "x-1",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 15,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_ore": {
+		"skillId": "sktok_ore",
+		"name_zh": "脉冲波",
+		"name_ja": "源石衝撃波",
+		"name_en": "Pulse Wave",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "向四周喷发脉冲波，对周围所有友方与敌方单位造成<@ba.vup>500</>{true}伤害{ignore_stealth} 并使特殊敌人获得强化。",
+		"desc_ja": "衝撃波を発生させ、周囲一定範囲内の敵味方ユニット全員に<@ba.vup>500</>の{true}ダメージを与え{ignore_stealth}、一部の敵を強化する",
+		"desc_en": "Emits a pulse wave in the surrounding tiles, dealing <@ba.vup>500</> {true} Damage to all allied and enemy units{ignore_stealth}; Certain enemies are strengthened",
+		"rangeId": "x-1",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 7,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_ore_friend": {
+		"name_zh": "脉冲波",
+		"name_ja": "源石衝撃波",
+		"name_en": "Pulse Wave",
+		"desc_zh": "向四周喷发脉冲波，对周围所有敌方单位造成<@ba.vup>{value}</>真实伤害。",
+		"desc_ja": "衝撃波を発生させ、周囲一定範囲内の敵全員に<@ba.vup>{value}</>の確定ダメージを与える",
+		"desc_en": "Emits a pulse wave in the surrounding tiles, dealing <@ba.vup>{value}</> True damage to all surrounding enemy units",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": "x-1",
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 15,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0,
+				"blackboard": [
+					{
+						"key": "value",
+						"value": 2000.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_mine": {
+		"name_zh": "触爆",
+		"name_ja": "接触式起爆",
+		"name_en": "Detonate",
+		"desc_zh": "启动后敌人经过时会触发爆炸，对周围所有敌人造成<@ba.vup>{damage}</>真实伤害，并在<@ba.vup>{duration}</>秒内使其受到的伤害<@ba.vup>+50%</>",
+		"desc_ja": "起動後、敵がこのマスに進入時に爆発し、一定範囲内の敵全員に<@ba.vup>{damage}</>確定ダメージを与え、<@ba.vup>{duration}</>秒間被ダメージ<@ba.vup>+50%</>の状態を付与",
+		"desc_en": "Explodes when an enemy passes by, dealing <@ba.vup>{damage}</> True Damage to all nearby enemies and making them take <@ba.vup>+50%</> more damage for <@ba.vup>{duration}</> seconds",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 25,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "damage",
+						"value": 2000.0
+					},
+					{
+						"key": "damage_scale",
+						"value": 1.5
+					},
+					{
+						"key": "duration",
+						"value": 15.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_flame": {
+		"name_zh": "能量结晶",
+		"name_ja": "エネルギー聚合体",
+		"name_en": "Energy Crystallization",
+		"desc_zh": "25秒后自爆，向周身四方向发出火球，击中目标时造成<@ba.vup>{damage}</>点法术伤害，并使其施加【烈焚灼息】（每秒受到真实伤害且伤害递增，可被<$ba.buffres>抵抗</>）",
+		"desc_ja": "25秒後自爆し、十字方向へ火球を放出する。火球は命中した対象に<@ba.vup>{damage}</>の術ダメージを与え、【灼熱の息吹】（1秒ごとに確定ダメージを受け、ダメージ量は時間経過とともに増加、<$ba.buffres>レジスト</>可能）を付与する",
+		"desc_en": "Self-destructs after 25 seconds, sending fireballs in the cardinal directions that deal <@ba.vup>{damage}</> Arts damage; Targets hit are afflicted with [Burning Breath] (Deals increasing True damage each second, but can be <$ba.buffres>resisted</>)",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 25,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0,
+				"blackboard": [
+					{
+						"key": "damage",
+						"value": 1000.0
+					},
+					{
+						"key": "dragon_fire.duration",
+						"value": 30.5
+					},
+					{
+						"key": "dragon_fire.basedamage",
+						"value": 50.0
+					},
+					{
+						"key": "dragon_fire.addondamage",
+						"value": 180.0
+					},
+					{
+						"key": "dragon_fire.addonduration",
+						"value": 30.0
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 25,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0,
+				"blackboard": [
+					{
+						"key": "damage",
+						"value": 1500.0
+					},
+					{
+						"key": "dragon_fire.duration",
+						"value": 30.5
+					},
+					{
+						"key": "dragon_fire.basedamage",
+						"value": 50.0
+					},
+					{
+						"key": "dragon_fire.addondamage",
+						"value": 180.0
+					},
+					{
+						"key": "dragon_fire.addonduration",
+						"value": 30.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_blower": {
+		"skillId": "sktok_blower",
+		"name_zh": "气流",
+		"name_ja": "源石気流",
+		"name_en": "Airflow",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "向前方3格吹出气流；与气流<@ba.vup>同向</>/<@ba.vdown>逆向</>部署的干员攻击<@ba.vup>提升</>/<@ba.vdown>降低</>；<@ba.vdown>同向</>/<@ba.vup>逆向</>移动的敌人移速<@ba.vdown>提升</>/<@ba.vup>降低</>",
+		"desc_ja": "前方3マスに気流を排出し、気流範囲内、気流と<@ba.vup>同方向</>/<@ba.vdown>逆方向</>に配置する味方の攻撃力<@ba.vup>上昇</>/<@ba.vdown>低下</>、気流と<@ba.vup>同方向</>/<@ba.vdown>逆方向</>に移動する敵の移動速度<@ba.vup>上昇</>/<@ba.vdown>低下</>",
+		"desc_en": "Blows out an airflow towards the 3 frontal tiles; Operators deployed <@ba.vup>downstream</>/<@ba.vdown>upstream</> from the airflow have <@ba.vup>increased</>/<@ba.vdown>decreased</> ATK; Enemies moving <@ba.vdown>downstream</>/<@ba.vup>upstream</> from the airflow have <@ba.vdown>increased</>/<@ba.vup>decreased</> Movement Speed",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"blower_ally": {
+		"tooltip": {
+			"zh": [
+				"对于<@self>友方干员</>：与气流<@ba.vup>同向</>/<@ba.vdown>逆向</>部署的干员攻击<@ba.vup>提升30%</>/<@ba.vdown>降低30%</>",
+				"所有攻击力提升效果为<@ba.vup>直接乘算</>；所有攻击力降低效果为<@ba.vdown>最终乘算</>"
+			],
+			"ja": ["<@ba.vup>同方向</> - 味方は攻撃力<@ba.vup>+30%</>、敵は移動速度<@ba.vdown>+80%</>"],
+			"en": [
+				"<@ba.vup>Downstream</> - Operators have ATK <@ba.vup>+30%</>, Enemies have Movespeed <@ba.vdown>+80%</>"
+			]
+		}
+	},
+	"blower_enemy": {
+		"tooltip": {
+			"zh": [
+				"对于<@enemy>敌方单位</>：<@ba.vdown>同向</>/<@ba.vup>逆向</>移动的敌人移速<@ba.vdown>提升80%</>/<@ba.vup>最终降低50%</>。对隐匿单位不生效。"
+			],
+			"ja": ["<@ba.vdown>逆方向</> - 味方は攻撃力<@ba.vdown>-30%</>、敵は移動速度<@ba.vup>-50%</>"],
+			"en": [
+				"<@ba.vdown>Upstream</> - Operators have ATK <@ba.vdown>-30%</>, Enemies have Movespeed <@ba.vup>-50%</>"
+			]
+		}
+	},
+	"sktok_tower": {
+		"skillId": "sktok_tower",
+		"name_zh": "法术传输协议",
+		"name_ja": "アーツ転送プロトコル",
+		"name_en": "Arts Transfer Protocol",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "每次攻击对一名敌方单位造成<@ba.vup>5%</>生命上限的{arts}伤害；每5秒恢复一名友方单位<@ba.vup>10%</>生命值",
+		"desc_ja": "攻撃時、敵1体に最大HPの<@ba.vup>5%</>の{arts}ダメージを与える。5秒ごとに味方1人のHPを最大HPの<@ba.vup>10%</>回復",
+		"desc_en": "Each attack deals {arts} damage to an enemy equal to <@ba.vup>5%</> of its Max HP; Every 5 seconds, restores <@ba.vup>10%</> HP to an allied unit",
+		"rangeId": "x-5",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 100,
+					"initSp": 50,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			},
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 100,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			},
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 100,
+					"initSp": 100,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"tower_1": {
+		"tooltip": {
+			"zh": [
+				"一般情况下，初始状态为“无占领”，不进行攻击，SP恢复速度为0（即正常情况下不会自然回复SP）"
+			],
+			"ja": [
+				"多くの場合はどちらの制御でも無い状態(SP50)で開始するが、ステージによっては味方の制御済み、敵の制御済みの状態から始まる"
+			],
+			"en": [
+				"Usually appears initially in 'neutral' state, does not attack and does not recover SP naturally"
+			]
+		}
+	},
+	"tower_2": {
+		"tooltip": {
+			"zh": [
+				"每个部署在法术传输协议范围内的友方单位(装置除外)每秒将为留声机增加1SP，同时部分敌人可通过技能或天赋降低留声机的SP"
+			],
+			"ja": ["隣接する位置（稲妻マークのあるマス）に味方ユニットを配置することで味方毎にSP+1"],
+			"en": [
+				"Units deployed on a Gramophone's adjacent tiles, marked by a lightning symbol on it, restore 1 SP to the Gramophone every second"
+			]
+		}
+	},
+	"tower_3": {
+		"tooltip": {
+			"zh": [
+				"SP达到0时变为<@enemy>“敌方占领”</>状态；SP达到100时变为<@self>“友方占领”</>状态，并持续释放技能（治疗友方/攻击敌方）。控制状态将一直持续到SP归零/蓄满或被强制夺取为止。"
+			],
+			"ja": [
+				"SPが0になると<@enemy>敵（赤色）</>になり、SPが100になると<@self>味方（青色）</>になる"
+			],
+			"en": [
+				"When the Gramophone's SP reaches 100, it will activate and become <@self>friendly (blue)</>. Should SP be depleted, it will become <@enemy>hostile (red)</>."
+			]
+		}
+	},
+	"sktok_frosts_friend": {
+		"skillId": "sktok_frosts_friend",
+		"name_zh": "寒潮",
+		"name_ja": "氷結衝撃波",
+		"name_en": "Frigid Tide",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "发射一道寒霜冲击波，使周围敌方单位陷入<ba.cold>寒冷</>状态10秒",
+		"desc_ja": "一定時間ごとに、周囲一定範囲内の敵全員に10秒の<ba.cold>寒冷</>状態を付与する衝撃波を発生させる",
+		"desc_en": "Launches a frigid shockwave, inflicting the <ba.cold>Cold</> status to enemy units hit for 10 seconds",
+		"rangeId": "x-1",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 15,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_npcsld": {
+		"skillId": "sktok_npcsld",
+		"name_zh": "列阵！",
+		"name_ja": "構え！",
+		"name_en": "Form Up!",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "更容易受到敌方的攻击",
+		"desc_ja": "敵から攻撃されやすい",
+		"desc_en": "More likely to be attacked by enemies",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0
+			}
+		]
+	},
+	"sktok_stone": {
+		"skillId": "sktok_stone",
+		"name_zh": "阻挡路线",
+		"name_ja": "進路妨害",
+		"name_en": "Obstruct",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "初始部署在场景中，改变敌人的行进路线\\n<@ba.rem>如果障碍阻挡了敌人，敌人会破坏此障碍</>",
+		"desc_ja": "作戦開始時ステージ内に配置され、敵の進行ルートを変える\n<@ba.rem>障害物が敵をブロックすると、敵に破壊される</>",
+		"desc_en": "Will be deployed at the start of the stage, changing enemies' route\n<@ba.rem>If the Rubble blocks enemies, they will destroy it</>",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_mound": {
+		"skillId": "sktok_mound",
+		"name_zh": "风沙掩体",
+		"name_ja": "防風壁",
+		"name_en": "Sandstorm Protection",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "阻挡<@ba.vup>沙尘暴</>，加固后立即回复所有生命值、防御力<@ba.vup>+400</>且不再受到<@ba.vup>沙尘暴</>的伤害但可以被<高能源石炸弹>直接摧毁。",
+		"desc_ja": "<@ba.vup>砂嵐</>を遮り、補強完成後HPを全回復し、防御力<@ba.vup>+400</>かつ<@ba.vup>砂嵐</>によるダメージを受けなくなる。<高威力源石爆弾>を使うことで破壊できる。",
+		"desc_en": "Blocks the <@ba.vup>Sandstorm</>. When fortified, immediately recovers all HP, DEF <@ba.vup>+400</> and no longer receives damage from the <@ba.vup>Sandstorm</>, but can still be instantly destroyed by &lt;High-Energy Originium Bomb*gt;",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 10,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"mound_1": {
+		"tooltip": {
+			"zh": ["可通过<加固装置>进入加固状态（最多加固一次）"],
+			"ja": ["<補強装置>を使って補強できる"],
+			"en": ["Can be reinforced by &lt;Reinforcement Device&gt;"]
+		}
+	},
+	"sktok_airsup": {
+		"name_zh": "派遣空援",
+		"name_ja": "空援派遣",
+		"name_en": "Dispatch Air Support",
+		"desc_zh": "佣兵小队布置的可移动战术机库，根据需要可随时发射无人机支援作战，因为资金问题，燃料不会加满。",
+		"desc_ja": "傭兵小隊が設置した可動式戦術格納庫。要請によってドローンを放出して小隊の作戦に支援できる。資金問題で燃料がいつも必要最小限分だけ充填する",
+		"desc_en": "A Mobile Tactical Hangar deployed by mercenaries, able to launch drones as needed. Due to a lack of funds, its fuel supply won't be topped up.",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_dsbell": {
+		"name_zh": "应急治疗协议",
+		"name_ja": "応急治療プロトコル",
+		"name_en": "Emergency Medical Agreement",
+		"desc_zh": "激活持续治愈周围大范围我方累积的<$ba.dt.neural>神经损伤</>；被<自动维护机器>激活时治疗能力大幅度提升",
+		"desc_ja": "起動中に周囲一定範囲内の味方全員に蓄積された<$ba.dt.neural>神経損傷</>を治療し続ける。<自動メンテナンス機>に起動された場合、治療能力が大幅に上昇",
+		"desc_en": "When activated, continually recovers the <$ba.dt.neural>Nervous Impairment</> damage accumulated by ally units in a large area; When activated by <Automatic Maintenance Drone>, significantly increases recovery effect",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": "x-2",
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_dupilr": {
+		"skillId": "sktok_dupilr",
+		"name_zh": "支柱坍塌",
+		"name_ja": "倒壊",
+		"name_en": "Collapsing Pillar",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "被击倒后，对倒下两格造成真实伤害与晕眩并使范围内的友方单位强制撤退，并在可部署地块上生成阻挡路线的<战场废墟>",
+		"desc_ja": "倒された方向の直線2マス内の敵全員に確定ダメージを与え、スタンさせ、範囲内の味方全員を強制撤退させる。その後、範囲内の配置可能なマスに通行不可な<瓦礫>を生成する",
+		"desc_en": "After being knocked down, deals True damage to enemies within the two tiles and Stuns them; Allied units within the two tiles will be forcibly retreated. &lt;Battlefield Ruins&gt; that blocks the enemy's route will be created on the deployable tiles",
+		"rangeId": "2-2",
+		"levels": [
+			{
+				"spData": {
+					"spCost": 10,
+					"initSp": 10,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_vultres": {
+		"skillId": "sktok_vultres",
+		"name_zh": "诱人珍宝",
+		"name_ja": "財宝のいざない",
+		"name_en": "Alluring Treasures",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "被敌人触碰就会消失；若战斗结束时仍存在于场上，会额外获得1源石锭",
+		"desc_ja": "敵と接触されると消滅する\n戦闘終了時、宝箱が場に存在する場合、報酬に源石錐が1個追加される",
+		"desc_en": "Disappears when touched by an enemy; If it still exists on the field when the battle ends, gain 1 additional Originium Ingot",
+		"rangeId": "x-4",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_dancdol": {
+		"skillId": "sktok_dancdol",
+		"name_zh": "剧目宣告",
+		"name_ja": "カーテンコール",
+		"name_en": "Repertoire Announcement",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "使周围的友方单位攻击力<@ba.vdown>-30%</>(最终乘算)并每0.5秒造成攻击力50%的无类型{true}伤害{ignore_camou}",
+		"desc_ja": "周囲の味方全員の攻撃力<@ba.vdown>-30%</>、0.5秒毎に攻撃力50%の{true}ダメージを与える{ignore_camou}",
+		"desc_en": "Nearby allies have ATK <@ba.vdown>-30%</> and receive 50% of trap's ATK as {true} damage every 0.5 seconds{ignore_camou}",
+		"rangeId": "x-4",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_wpnsts": {
+		"skillId": "sktok_wpnsts",
+		"name_zh": "拉特兰式冰淇淋",
+		"name_ja": "ジェラート供給",
+		"name_en": "Laterano-Style Gelato",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "使周围所有友方单位每<@ba.vup>2</>秒回复<@ba.vup>1</>点技力\\n被夺取后立刻对周围所有友方单位造成<@ba.vup>1000</>点法术伤害并<ba.stun>晕眩</><@ba.vup>5</>秒",
+		"desc_ja": "周囲の味方全員が<@ba.vup>2</>秒ごとSPが<@ba.vup>1</>回復。\n制御権が奪取されると、周囲の味方全員に<@ba.vup>1000</>の術ダメージを与え、<@ba.vup>5</>秒間<ba.stun>スタン</>させる",
+		"desc_en": "Restores <@ba.vup>1</> SP to nearby allies every <@ba.vup>2</> seconds; \nAfter being captured, immediately inflicts <@ba.vup>1000</> Arts Damage to nearby allies and <ba.stun>stuns</> them for <@ba.vup>5</> seconds",
+		"rangeId": "x-1",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"wpnsts_1": {
+		"tooltip": {
+			"zh": ["根据地图设置不同，“冰淇淋机”分为初始敌占和初始我占两种状态"],
+			"ja": [
+				"味方状態（青色）と敵状態（赤色）の二つの状態を持つ、ステージ開始時には味方状態か敵状態のいずれかになっている"
+			],
+			"en": ["Begins in friendly or hostile state according to stage settings"]
+		}
+	},
+	"wpnsts_2": {
+		"tooltip": {
+			"zh": [
+				"生命值降低至0后触发技能，对当前控制方的单位造成伤害和晕眩效果，随后控制权转移，进入20秒的中间状态，期间无法被选中，技能失效，状态持续时间内恢复生命值至100%"
+			],
+			"ja": [
+				"HPが0になった時、範囲内のそれまで所持していた陣営に1000の術ダメージと5秒のスタンを与える。その後、20秒の移行期間を経てHPが全回復し、奪った陣営に制御権が移行する。移行期間中は【ジェラート供給】が無効化される。"
+			],
+			"en": [
+				"When HP reaches 0, releases a wave that deals Arts damage and Stuns allies/enemies in a 2 tile radius, recovers to 100% HP over 20 seconds then switches to friendly/hostile"
+			]
+		}
+	},
+	"wpnsts_3": {
+		"tooltip": {
+			"zh": [
+				"中间状态结束后技能重新生效，为新控制方的单位周期性提供技力（对于敌人则为“为弹药技能/天赋回复弹药”）。多个“冰淇淋机”的技能效果不叠加"
+			],
+			"ja": [
+				"<@self>味方状態</>なら、範囲内の味方のSPを2秒ごとに1回復。<@enemy>敵状態</>なら、範囲内の敵の弾薬を2秒ごとに1補充"
+			],
+			"en": [
+				"Friendly - recovers 1 SP every 2 seconds for allies, Hostile - recovers 1 ammo every 2 seconds for enemies"
+			]
+		}
+	},
+	"sktok_gunctrl": {
+		"skillId": "sktok_gunctrl",
+		"name_zh": "开火",
+		"name_ja": "発射",
+		"name_en": "Open Fire",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "锁定阻挡数最高的友方单位，对范围内的全部单位造成3000点{true}伤害{ignore_stealth}{ignore_camou}",
+		"desc_ja": "ブロック数の最も大きい味方ユニットを対象に砲撃を行う、砲撃は対象を中心とした範囲に存在する敵味方双方の全ユニットに3000の{true}ダメージを与える{ignore_stealth}{ignore_camou}",
+		"desc_en": "Once fully charged, deals 3000 splash {true} damage to both allies and enemies, centered on the friendly unit with the highest Block{ignore_stealth}{ignore_camou}",
+		"rangeId": "x-2",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 120,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0
+			},
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 90,
+					"initSp": 40,
+					"increment": 1.0
+				},
+				"duration": -1.0
+			},
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 120,
+					"initSp": 60,
+					"increment": 1.0
+				},
+				"duration": -1.0
+			},
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 120,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0
+			}
+		]
+	},
+	"gunctrl_1": {
+		"tooltip": {
+			"zh": ["在存在<伦蒂尼姆城防副炮>的地图中，屏幕正上方会显示该装置的充能进度"],
+			"ja": [
+				"<ロンディニウム都市防衛副砲>がいる時、現在のSP蓄積量が画面上部にゲージとして表示される"
+			],
+			"en": [
+				"When Londinium Secondary Defense Artillery is present, a meter showing the charging progress will be shown at the top of the screen"
+			]
+		}
+	},
+	"sktok_normbox": {
+		"skillId": "sktok_normbox",
+		"name_zh": "诱人珍宝",
+		"name_ja": "財宝のいざない",
+		"name_en": "Alluring Treasures",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "击破额外获得2源石锭",
+		"desc_ja": "倒されると戦闘勝利報酬に源石錐を2個追加",
+		"desc_en": "Gives +2 Originium Ingots when defeated",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_smbox": {
+		"skillId": "sktok_smbox",
+		"name_zh": "诱人珍宝",
+		"name_ja": "財宝のいざない",
+		"name_en": "Alluring Treasures",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "击破额外获得2源石锭",
+		"desc_ja": "倒されると戦闘勝利報酬に源石錐を2個追加",
+		"desc_en": "Gives +2 Originium Ingots when defeated",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_skzbox": {
+		"skillId": "sktok_skzbox",
+		"name_zh": "诱人珍宝",
+		"name_ja": "財宝のいざない",
+		"name_en": "Alluring Treasures",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "击破额外获得2源石锭",
+		"desc_ja": "倒されると戦闘勝利報酬に源石錐を2個追加",
+		"desc_en": "Gives +2 Originium Ingots when defeated",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_rarebox": {
+		"skillId": "sktok_rarebox",
+		"name_zh": "更诱人珍宝",
+		"name_ja": "財宝の蠱惑",
+		"name_en": "More Alluring Treasures",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "反弹部分受到的伤害，击破额外获得4源石锭",
+		"desc_ja": "被ダメージの一部を攻撃してきた対象にも与える\n倒されると戦闘勝利報酬に源石錐を4個追加",
+		"desc_en": "Reflect some damage taken, gives +4 Originium Ingots when defeated",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_smrbox": {
+		"skillId": "sktok_smrbox",
+		"name_zh": "刺人珍宝",
+		"name_ja": "財宝に刺あり",
+		"name_en": "Spiky Treasures",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "反弹部分受到的伤害，击破额外获得4源石锭",
+		"desc_ja": "被ダメージの一部を攻撃してきた対象にも与える\n倒されると戦闘勝利報酬に源石錐を4個追加",
+		"desc_en": "Reflect some damage taken, gives +4 Originium Ingots when defeated",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_badbox": {
+		"skillId": "sktok_badbox",
+		"name_zh": "极诱人珍宝",
+		"name_ja": "財宝の蕩めき",
+		"name_en": "Really Alluring Treasures",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "击破额外获得10源石锭",
+		"desc_ja": "倒されると戦闘勝利報酬に源石錐を10個追加",
+		"desc_en": "Gives +10 Originium Ingots when defeated",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_smbbox": {
+		"skillId": "sktok_smbbox",
+		"name_zh": "诱人珍宝？",
+		"name_ja": "財宝？の誘惑",
+		"name_en": "Alluring Treasures?",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "击破额外获得10源石锭",
+		"desc_ja": "倒されると戦闘勝利報酬に源石錐を10個追加",
+		"desc_en": "Gives +10 Originium Ingots when defeated",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_skzmbx": {
+		"skillId": "sktok_skzmbx",
+		"name_zh": "诱人珍宝？",
+		"name_ja": "財宝？の誘惑",
+		"name_en": "Alluring Treasures?",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "击破额外获得10源石锭",
+		"desc_ja": "倒されると戦闘勝利報酬に源石錐を10個追加",
+		"desc_en": "Gives +10 Originium Ingots when defeated",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"smbbox": {
+		"tooltip": {
+			"zh": ["受到攻击后撤退自身，在自身位置以预设路径召唤1只巨壳藤蔓"],
+			"ja": ["ダメージを受けると撤退し、自分の位置に敵<巨殻のツル>を召喚する"],
+			"en": ["Turns into enemy &lt;Testaceous Vinecreeps&gt; upon taking damage"]
+		}
+	},
+	"badbox": {
+		"tooltip": {
+			"zh": ["受到攻击后撤退自身，在自身位置以预设路径召唤1只箱形恐鱼"],
+			"ja": ["ダメージを受けると撤退し、自分の位置に敵<宝箱形恐魚>を召喚する"],
+			"en": ["Turns into enemy &lt;Chest Seaborn&gt; upon taking damage"]
+		}
+	},
+	"skzmbx": {
+		"tooltip": {
+			"zh": ["受到攻击后撤退自身，在自身位置以预设路径召唤1只迷珍巧械"],
+			"ja": ["ダメージを受けると撤退し、自分の位置に敵<迷珍巧械>を召喚する"],
+			"en": ["Turns into enemy <迷珍巧械> upon taking damage"]
+		}
+	},
+	"sktok_bgarms_1": {
+		"skillId": "sktok_bgarms_1",
+		"name_zh": "研究成功",
+		"name_ja": "研究成功",
+		"name_en": "Research Success",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "吸收范围内的实验产物回复技力，技力满时启动",
+		"desc_ja": "範囲内の実験産物を吸収してSPを回復し、SPが最大値に到達する時に起動する",
+		"desc_en": "Absorbs experiment products within range to recover SP. Activates when SP is full",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 100,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_bgarmn_1": {
+		"skillId": "sktok_bgarmn_1",
+		"name_zh": "研究成功",
+		"name_ja": "研究成功",
+		"name_en": "Research Success",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "吸收范围内的实验产物回复技力，技力满时启动",
+		"desc_ja": "範囲内の実験産物を吸収してSPを回復し、SPが最大値に到達する時に起動する",
+		"desc_en": "Absorbs experiment products within range to recover SP. Activates when SP is full",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 100,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_rmtarmn_1": {
+		"skillId": "sktok_rmtarmn_1",
+		"name_zh": "研究成功",
+		"name_ja": "研究成功",
+		"name_en": "Research Success",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "吸收范围内的实验产物回复技力，技力满时启动",
+		"desc_ja": "範囲内の実験産物を吸収してSPを回復し、SPが最大値に到達する時に起動する",
+		"desc_en": "Absorbs experiment products within range to recover SP. Activates when SP is full",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 100,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"sktok_allydonq": {
+		"skillId": "sktok_allydonq",
+		"name_zh": "冲锋",
+		"name_ja": "突貫",
+		"name_en": "Charge",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WHEN_ATTACK",
+		"desc_zh": "下次攻击造成相当于攻击力<@ba.vup>200%</>的物理伤害，并较大力地弹开目标",
+		"desc_ja": "次の通常攻撃時、攻撃対象に攻撃力の<@ba.vup>200%</>の物理ダメージを与え、<@ba.vup>力強く</>突き飛ばす",
+		"desc_en": "The next attack deals <@ba.vup>200%</> ATK as Physical damage and pushes the enemy away with great force",
+		"rangeId": "1-1",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 4,
+					"initSp": 0,
+					"increment": 1.0
+				}
+			}
+		]
+	},
+	"allydonq_1": {
+		"tooltip": {
+			"zh": ["可享受尖兵相关的加成"],
+			"ja": ["味方の回復対象にならない、認知形成と秘宝の効果を受ける(先鋒オペレーター扱い)"],
+			"en": ["Cannot be healed, treated as Vanguard operator"]
+		}
+	},
+	"allydonq_2": {
+		"tooltip": {
+			"zh": ["持有收藏品【骑士骨血】时，基础防御力降低80%"],
+			"ja": ["【騎士の血肉】所持時、防御力-80%"],
+			"en": ["While in possession of the relic 'The Knight's Corpus', DEF is lowered by 80%"]
+		}
+	},
+	"sktok_larva": {
+		"skillId": "sktok_larva",
+		"name_zh": "汲营枯枝",
+		"name_ja": "渇欲の枯枝",
+		"name_en": "Twigs That Crave",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "释放【污染秽蚀】，使周围的友方单位持续流失生命，生命降至一半后对周围造成{ba.dt.apoptosis}",
+		"desc_ja": "【蝕む穢れ】を放ち、周囲一定範囲内の味方全員のHPを減少させ続ける。HPが最大値の50％以下になると、一定時間ごとに周囲にいる味方全員に{ba.dt.apoptosis}を与える",
+		"desc_en": "Releases [Corruption], causing your units to lose HP over time. Deals {ba.dt.apoptosis} around itself when HP drops to 50%.",
+		"rangeId": "x-5",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				}
+			}
+		]
+	},
+	"larva_1": {
+		"tooltip": {
+			"zh": [
+				"在自身周围1.1半径范围内释放【污染秽蚀】- 部署于地面/高台的友方单位每秒受到50/25点{true}伤害{ignore_stealth}{ignore_camou}"
+			],
+			"ja": [
+				"自身の半径1.1以内に【蝕む穢れ】を与える (毎秒地上/高台ユニットにそれぞれ50/25{true}ダメージ){ignore_stealth}{ignore_camou}"
+			],
+			"en": [
+				"Pollution - Allied units in a 1.1 tile radius receive 50(Melee)/25(Ranged) {true} damage per second{ignore_stealth}{ignore_camou}"
+			]
+		}
+	},
+	"larva_2": {
+		"tooltip": {
+			"zh": ["自身生命值降至50%时，每4秒对自身1.1半径范围内的友方单位造成250点{ba.dt.apoptosis}"],
+			"ja": ["HP50%以下の時、自身の半径1.1以内に4秒毎に250の{ba.dt.apoptosis}を与える"],
+			"en": [
+				"HP↓50% - deals 250 {ba.dt.apoptosis} to allied units in a 1.1 tile radius every 4 seconds"
+			]
+		}
+	},
+	"larva_3": {
+		"tooltip": {
+			"zh": [
+				"自身被摧毁，或者关卡内所有预配置的敌方单位被击倒（战斗即将结束）时立即在自身位置以预设路径召唤一只食腐使徒，若自身未被摧毁则在召唤后立即撤退自身"
+			],
+			"ja": ["HPが0になるか、敵ユニットが全て退場した時、【ナハツェーラーの使徒】に変化する"],
+			"en": [
+				"When defeated or all other enemies in the stage are defeated, spawns a Rot Eater in its place"
+			]
+		}
+	},
+	"sktok_lrcore": {
+		"name_zh": "灵魂激荡",
+		"name_ja": "ソウルエコー",
+		"name_en": "Soul Echo",
+		"desc_zh": "引火的死魂灵进入第二形态后开启。操纵<洪流束激发器>对其左侧大范围内敌人造成持续伤害",
+		"desc_ja": "熾し火のレヴァナントが第二形態に入ると起動。<奔流発生装置>を操り、左側広範囲の敵にダメージを与え続ける",
+		"desc_en": "Activated once Kindling Revenant changes to its second form. Controls <Torrent Beam Activator> to deal continuous damage to enemies in a large area to the left.",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"spType": "INCREASE_WHEN_TAKEN_DAMAGE",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WHEN_TAKEN_DAMAGE",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 25,
+					"initSp": 25,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "unlock",
+						"value": 1.0
+					},
+					{
+						"key": "branch_id",
+						"value": 0.0,
+						"valueStr": "branch_1"
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WHEN_TAKEN_DAMAGE",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 25,
+					"initSp": 25,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "unlock",
+						"value": 2.0
+					},
+					{
+						"key": "branch_id",
+						"value": 0.0,
+						"valueStr": "null"
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WHEN_TAKEN_DAMAGE",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 25,
+					"initSp": 25,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "unlock",
+						"value": 3.0
+					},
+					{
+						"key": "branch_id",
+						"value": 0.0,
+						"valueStr": "null"
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WHEN_TAKEN_DAMAGE",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 25,
+					"initSp": 25,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "unlock",
+						"value": 4.0
+					},
+					{
+						"key": "branch_id",
+						"value": 0.0,
+						"valueStr": "null"
+					}
+				]
+			}
+		]
+	},
+	"sktok_lrlgun": {
+		"name_zh": "灵魂激荡",
+		"name_ja": "ソウルエコー",
+		"name_en": "Soul Echo",
+		"desc_zh": "",
+		"desc_ja": null,
+		"desc_en": null,
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_lrsiege": {
+		"name_zh": "振奋荣光",
+		"name_ja": "奮い立つ栄光",
+		"name_en": "Light of Glory",
+		"desc_zh": "",
+		"desc_ja": null,
+		"desc_en": null,
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_mpweak_1": {
+		"name_zh": "弱化",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "被PRTS激活时会降低周围干员<@ba.vdown>50%</>的防御力和法术抗性，持续<@ba.vdown>20</>秒；\\n我方可消耗<@ba.vup>{cost}</>点部署费用激活来降低周围敌人<@ba.vup>50%</>的防御力和法术抗性，持续<@ba.vup>30</>秒。",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": "x-4",
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 30,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 30.0,
+				"blackboard": [
+					{
+						"key": "cost",
+						"value": 10.0
+					},
+					{
+						"key": "duration_prts",
+						"value": 20.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_smpow": {
+		"skillId": "sktok_smpow",
+		"name_zh": "启动",
+		"name_ja": "起動",
+		"name_en": "Activate",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"duration1": 5,
+		"enhance_duration": 10,
+		"desc_zh": "使【无垠回荡克雷松】的无敌<@ba.vup><v.duration1></>秒内失效；\\n<ba.charged>蓄力</>额外效果：无敌失效延长至<@ba.vup><v.enhance_duration></>秒，并清除范围内的所有【苗圃】",
+		"desc_ja": "【天地に揺蕩う、クレイズセオン】の無敵状態を<@ba.vup><v.duration1></>秒間無効化する\n<ba.charged>オーバーチャージ</>追加効果：無効化の持続時間が<@ba.vup><v.enhance_duration></>秒に延長し、範囲内にある【苗床】をすべて除去する",
+		"desc_en": "Removes the invulnerability of [Crazelyseon, the Ascendant of Cosmoi] for <@ba.vup><v.duration1></> seconds;\n<ba.charged>Charged</> Effect: Extends the invulnerability removal effect to <@ba.vup><v.enhance_duration></> seconds, and additionally clears all [Seedbeds]",
+		"rangeId": "x-2",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 2,
+					"spCost": 40,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0
+			},
+			{
+				"spData": {
+					"maxChargeTime": 2,
+					"spCost": 20,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0
+			}
+		]
+	},
+	"sktok_eradio": {
+		"skillId": "sktok_eradio",
+		"name_zh": "喷气散热",
+		"name_ja": "蒸気放出",
+		"name_en": "Jet Cooling",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "被动：受到攻击时回复<@ba.vup>2</>点技力\\n开启后<@ba.vup>10</>秒内每秒对攻击范围内所有地面敌人和友方单位造成<@ba.vdown>200</>点{arts}伤害，额外使敌人移动速度<@ba.vup>-70%</>并获得<@ba.vdown>1</>点能量",
+		"desc_ja": "【パッシブ：攻撃された時、SPを<@ba.vup>2</>回復する\n発動後<@ba.vup>10</>秒間1秒ごとに攻撃範囲内にいる地面上の敵味方ユニット全員に<@ba.vdown>200</>の{arts}ダメージを与え、敵の移動速度<@ba.vup>-70%</>、さらにエネルギーを<@ba.vdown>1</>獲得する",
+		"desc_en": "Passive: Restores <@ba.vup>2</> SP upon being attacked\nActivation Effect: Deals <@ba.vdown>200</> {arts} damage per second to all friendly and ground enemy units in range for <@ba.vup>10</> seconds, and additionally slows the Movement Speed of enemies by <@ba.vup>-70%</> and causes them to gain <@ba.vdown>1</> Energy",
+		"rangeId": "5-1",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 50,
+					"initSp": 25,
+					"increment": 1.0
+				},
+				"duration": 10.0
+			}
+		]
+	},
+	"sktok_condtr": {
+		"skillId": "sktok_condtr",
+		"name_zh": "广域调谐",
+		"name_ja": "広域調律",
+		"name_en": "Area Tuning",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"spType": "INCREASE_WHEN_TAKEN_DAMAGE",
+		"desc_zh": "变奏期间开启可以切换<@gold>激昂</>/<@purple>沉郁</>变奏，并使友方获得持续<@ba.vup>20s</>的加成效果：\\n切换到激昂变奏下，攻击速度<@ba.vup>+50</>；\\n切换到沉郁变奏下，攻击力<@ba.vup>+60%</>但攻击速度<@ba.vup>-10</>；\\n场上每多一个调谐节点开启时获得的效果<@ba.vup>叠加</>一层",
+		"desc_ja": "変奏中に発動すると、<@gold>トーンアップ</>/<@purple>トーンダウン</>の間で切り替えられ、味方に<@ba.vup>20秒</>間バフ効果を付与できる\nトーンアップに切り替えると、攻撃速度<@ba.vup>+50</>\nトーンダウンに切り替えると、攻撃力<@ba.vup>+60%</>、攻撃速度<@ba.vup>-10</>\n戦場中で起動状態の調律器の数が増えるごとに、バフ効果が1回<@ba.vup>重複付与</>される",
+		"desc_en": "When activated during a variation, enables switching between <@gold>passionate</> and <@purple>melancholic</> variations, and gives allies a buff for <@ba.vup>20s</>:\nWhen passionate variation is active, ASPD <@ba.vup>+50</>;\nwhen melancholic variation is active, ATK <@ba.vup>+60%</> but ASPD <@ba.vup>-10</>;\nfor every Tuning Node on the battlefield, <@ba.vup>gain</> 1 additional stack",
+		"rangeId": "x-1",
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 5,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0
+			},
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 10,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0
+			},
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 15,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0
+			},
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 20,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"condtr_1": {
+		"tooltip": {
+			"zh": [
+				"SP充满时自身获得不可选中",
+				"仅场上所有同名装置SP充满，且场地内正在演奏变奏时可开启技能（否则获得静默）"
+			],
+			"ja": ["マップ上すべての調律器が準備完了状態になると手動発動で起動可能"],
+			"en": [
+				"Area Tuning can only be activated when every Tuning Node on the map has full SP and a variation is in effect"
+			]
+		}
+	},
+	"condtr_2": {
+		"tooltip": {
+			"zh": [
+				"开启技能时，消耗所有同名装置的SP并仅切换当前的变奏至相反风格，清除当前给予友方的增益效果并赋予新的增益效果"
+			],
+			"ja": ["スキル発動すると調律器全機のSPが空になる"],
+			"en": ["Activating Area Tuning depletes the SP from all other Tuning Nodes on the map"]
+		}
+	},
+	"sktok_winfire": {
+		"name_zh": "点燃",
+		"name_ja": "着火",
+		"name_en": "Ignite",
+		"desc_zh": "开启后使紧急供暖器周围8格内的干员免疫环境封冻效果",
+		"desc_ja": "起動させると、周囲8マスにいる味方ユニットは<極寒>環境の効果を無効化できる",
+		"desc_en": "When activated, Operators in the 8 tiles surrounding the Emergency Heater become immune to the Frigid environmental effect",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WHEN_TAKEN_DAMAGE",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WHEN_TAKEN_DAMAGE",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 100,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0,
+				"blackboard": [
+					{
+						"key": "attack@ex_sub_sp",
+						"value": -5.0
+					},
+					{
+						"key": "attack@burn_sub_sp",
+						"value": -4.0
+					},
+					{
+						"key": "attack@burn_add_sp",
+						"value": 10.0
+					},
+					{
+						"key": "talent@fire_add_sp",
+						"value": 30.0
+					},
+					{
+						"key": "talent@cold_add_sp",
+						"value": 5.0
+					},
+					{
+						"key": "talent@init_mode",
+						"value": 0.0
+					},
+					{
+						"key": "attack@chill_duration_interval",
+						"value": 10.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_dhtl_1": {
+		"name_zh": "阻流",
+		"name_ja": "水流制御",
+		"name_en": "Throttle",
+		"desc_zh": "<@ba.vup>3</>秒后建成，阻隔水流",
+		"desc_ja": "<@ba.vup>3</>秒後に建造が完了し、水流を遮断する",
+		"desc_en": "Blocks the water flow; takes <@ba.vup>3</>s to build",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": "0-1",
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 1,
+					"initSp": 1,
+					"increment": 1.0
+				},
+				"duration": 3.0,
+				"blackboard": [
+					{
+						"key": "hp_ratio",
+						"value": 0.034
+					}
+				]
+			}
+		]
+	},
+	"sktok_dhtl_2": {
+		"name_zh": "阻流",
+		"name_ja": "水流制御",
+		"name_en": "Throttle",
+		"desc_zh": "阻隔水流",
+		"desc_ja": "水流を遮断",
+		"desc_en": "Blocks the water flow",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": "0-1",
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_dhsb": {
+		"name_zh": "泵水",
+		"name_ja": "汲み上げ",
+		"name_en": "Pump",
+		"desc_zh": "将身后一格的浅水泵至前方，若后方田地清澈，降低目标田地的病害程度；若后方田地受病害污染，增加目标田地的病害程度直到一致或超过\\n身后有我方单位时生效范围<@ba.vup>+2</>",
+		"desc_ja": "後方1マスの<水田>の水を前方1マスに放流する。後方の<水田>の水が澄んでいる場合は前方の<水田>の汚染度を軽減し続け、汚染されている場合は前方の<水田>が同じ汚染度かそれ以上になるまで汚染度が上昇する\n後ろに味方ユニットがいる場合、効果範囲<@ba.vup>+2</>",
+		"desc_en": "Pumps shallow water from the tile behind this unit forward; if the tile behind is a clear paddy, reduces the Blight level of the target paddy; if the tile behind is a Blighted paddy, increases the Blight level of the target paddy until it is equal to or exceeds that of the original paddy\nIf an allied unit is located on the tile behind, effect range <@ba.vup>+2</>",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_dhdcr": {
+		"name_zh": "生成",
+		"name_ja": "生成",
+		"name_en": "Generate",
+		"desc_zh": "",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "branch_id",
+						"value": 0.0,
+						"valueStr": "branch_dhdcr_1"
+					}
+				]
+			}
+		]
+	},
+	"sktok_spblls": {
+		"name_zh": "巫术弩炮",
+		"name_ja": "巫術バリスタ",
+		"name_en": "Witchcraft Ballista",
+		"desc_zh": "对命中的我方单位造成攻击力<@ba.vup>100%</>法术伤害，对命中的敌方单位恢复攻击力<@ba.vup>50%</>的生命值；受到稳固铁链效果时，该技能失效",
+		"desc_ja": "命中した味方ユニットに攻撃力の<@ba.vup>100%</>の術ダメージを与え、命中した敵のHPを攻撃力の<@ba.vup>50%</>回復する。「セーフティチェーン」の効果を受けると無効化される",
+		"desc_en": "Deals <@ba.vup>100%</> ATK as Arts damage to allied units hit, and heals enemy units hit with HP equal to <@ba.vup>50%</> ATK. Skill disabled when under the effect of Stabilizer Chain.",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": "5-1",
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 10,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0,
+				"blackboard": [
+					{
+						"key": "atk_scale",
+						"value": 1.0
+					},
+					{
+						"key": "heal_scale",
+						"value": 0.5
+					}
+				]
+			}
+		]
+	},
+	"sktok_aegiret_1": {
+		"name_zh": "信标激活",
+		"name_ja": "ビーコン起動",
+		"name_en": "Activate Beacon",
+		"desc_zh": "开启后，使范围内的我方单位造成伤害时附带相当于<@ba.vup>20%</>伤害的<@ba.kw><$ba.dt.burning2>灼燃损伤</></>；范围内的敌人减速<@ba.vup>60%</>\\n<@ba.rem>持续时间无限</>",
+		"desc_ja": "発動後、範囲内にいる味方がダメージを与えた時、追加で与ダメージの<@ba.vup>20%</>の<@ba.kw><$ba.dt.burning2>灼熱損傷</>を与え、</>範囲内の敵全員の移動速度<@ba.vup>-60%</>\n<@ba.rem>退場まで効果継続</>",
+		"desc_en": "After activation, allied units within range deal an additional <@ba.vup>20%</> damage as <@ba.kw><$ba.dt.burning2>Burn damage</></>; enemies within range are slowed by <@ba.vup>60%</>\n<@ba.rem>Unlimited duration</>",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": "x-2",
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 100,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "move_speed",
+						"value": -0.6
+					},
+					{
+						"key": "attack@ep_damage_ratio",
+						"value": 0.2
+					},
+					{
+						"key": "attack@element_type",
+						"value": 3.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_fttreant_1": {
+		"name_zh": "生长",
+		"name_ja": "生長",
+		"name_en": "Growth",
+		"desc_zh": "每隔15秒向周围4格的<草毯>生长<树丛>",
+		"desc_ja": "15秒ごとに隣接4マスの＜芝生＞に＜茂み＞を群生させる",
+		"desc_en": "Every 15s, a <Meadow> on the 4 surrounding tiles grows into a <Thicket>",
+		"hasIcon": false,
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": "x-5",
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 15,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": []
+			}
+		]
+	},
+	"fttreant_sp": {
+		"tooltip": {
+			"zh": ["攻击范围内不存在未部署单位的<草毯>时，不回复技力"],
+			"ja": ["攻撃範囲内に未配置の<芝生>が存在しない場合、技力を回復しない"],
+			"en": ["Does not recover SP if no <Meadow> is present within range"]
+		}
+	},
+	"fttreant_reveal": {
+		"tooltip": {
+			"zh": [
+				"攻击范围内存在我方干员时，自身退场并召唤树盾/树墙（根据关卡配置决定），并令其流失生命值至与自身退场前的生命比例相等"
+			],
+			"ja": ["隣接4マスにオペレーターを配置すると＜ツリーシールド＞か＜ツリーウォール＞に変化する"],
+			"en": [
+				"Turns into a <Tree Shield> or <Tree Wall> when a friendly unit is deployed in the adjacent 4 tiles"
+			]
+		}
+	},
+	"sktok_cjgtow_1": {
+		"name_zh": "灶火起",
+		"name_ja": "火を入れる",
+		"name_en": "Light Stove",
+		"desc_zh": "召唤“人间烟火”对沿途所有敌方单位造成真实伤害",
+		"desc_ja": "「人間煙火」を召喚し、接触した敵全員に確定ダメージを与える",
+		"desc_en": "Summons 'Sapid Auspice' to deal True damage to all enemies in its path",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 10,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "hint_sp",
+						"value": 8.0
+					},
+					{
+						"key": "branch_id",
+						"value": 0.0,
+						"valueStr": "summon_cjglon"
+					}
+				]
+			}
+		]
+	},
+	"sktok_cjbtow_1": {
+		"name_zh": "灶火灭",
+		"name_ja": "火を落とす",
+		"name_en": "Extinguish Stove",
+		"desc_zh": "召唤“饮露餐风”对所有沿途我方单位造成真实伤害",
+		"desc_ja": "「飲露餐風」を召喚し、接触した味方全員に確定ダメージを与える",
+		"desc_en": "Summons 'Vapid Blight' to deal True damage to all allied units in its path",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 10,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "hint_sp",
+						"value": 8.0
+					},
+					{
+						"key": "branch_id",
+						"value": 0.0,
+						"valueStr": "summon_cjblon"
+					}
+				]
+			}
+		]
+	},
+	"dychss_1": {
+		"name_zh": "瑕",
+		"name_ja": "瑕",
+		"name_en": "Flaw",
+		"desc_zh": "对周围4格的我方单位造成攻击力100%的{arts}伤害；周围4格每有一名我方单位，受到的伤害提高50%；处于“望”周围时，变换形态并且攻击造成眩晕",
+		"desc_ja": "周囲4マスの味方ユニットに攻撃力100%の{arts}ダメージを与える；周囲4マスの味方1体につき、物理/術の被ダメージ+50%（4回まで累積）；「望」の周囲にいる場合、形態を変え攻撃でスタンを付与する",
+		"desc_en": "Deals 100% of ATK as {arts} damage on friendly units in adjacent 4 tiles; Receives 50% more damage for each friendly unit in adjacent tiles. When within range of Wang, transforms and inflicts Stun upon attack"
+	},
+	"sktok_roadblock": {
+		"skillId": "sktok_roadblock",
+		"name_zh": "道路阻塞",
+		"name_ja": "進路封鎖",
+		"name_en": "Obstruction",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "可以阻挡乌萨斯平民与斗士塔露拉前进。可被友方单位击毁",
+		"desc_ja": "<ウルサス民間人>と<闘士タルラ>の進路を塞ぐ。味方の攻撃によって破壊可能",
+		"desc_en": "Blocks the advance of Talulah, the Fighter, and Ursus Civilians; Able to be destroyed by your units",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0
+			}
+		]
+	},
+	"sktok_skzwyx": {
+		"skillId": "sktok_skzwyx",
+		"name_zh": "更诱人珍宝",
+		"name_ja": "財宝の蠱惑",
+		"name_en": "Alluring Treasures",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"desc_zh": "治疗后额外获得5源石锭",
+		"desc_ja": "治癒すると戦闘勝利報酬に源石錐を4個追加",
+		"desc_en": "Gives +4 Originium Ingots when fully healed",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0
+			}
+		]
+	},
+	"skzthx_1": {
+		"tooltip": {
+			"zh": ["不可阻挡，不进行普通攻击，出场250s后自动退场"],
+			"ja": ["ブロックしない、通常攻撃しない、出現から250秒後自動撤退する"],
+			"en": ["Cannot be blocked, has no normal attack, automatically retreats after 250 seconds"]
+		}
+	},
+	"skzthx_2": {
+		"suffix": { "en": "挥砍", "ja": "挥砍", "zh": "挥砍" },
+		"hits": 1,
+		"atk": { "multiplier": 1.5 },
+		"dmg_element": "phys",
+		"tooltip": {
+			"zh": [
+				"【挥砍】：仅可由特雷西斯，黑冠尊主触发：蓄力约9s后，向自身部署方向挥砍出剑气，剑气碰撞半径0.5，对碰撞到的友方单位造成攻击力<v.atk.multiplier>%的{phys}伤害{ignore_camou}"
+			],
+			"ja": [
+				"【斬撃】：<「黒き王冠の主」テレシス>が同じスキルを使用した時のみ発動する；9秒チャージした後、先方に剣気を放て、味方ユニットに攻撃力<v.atk.multiplier>%の{phys}ダメージを与える{ignore_camou}"
+			],
+			"en": [
+				"[Brandish] - Only used when Theresis, Black Crowned Lord does the same action; After charging for 9s, unleashes a slash attack, dealing <v.atk.multiplier>% ATK as {phys} damage to all allied units in its path{ignore_camou}"
+			]
+		}
+	},
+	"sktok_skztxy": {
+		"skillId": "sktok_skztxy",
+		"name_zh": "意志震荡",
+		"name_ja": "意志の激震",
+		"name_en": "Shock of Will",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"desc_zh": "对场上所有友方单位造成一次{arts}伤害，并召唤数个敌人，每次释放意志震荡造成的伤害逐渐提升\n初始攻击倍率50%，每次释放此技能后，攻击倍率+20%（最大倍率不超过500%）",
+		"desc_ja": "全ての味方ユニットに術ダメージを与え、数体の敵を召喚する。意志の激震が発動するたびに与ダメージが上昇する(初期倍率50%、毎回20%上昇、上限500%)",
+		"desc_en": "Strikes all allied units on the field once with Arts damage and summons several enemies; the damage dealt gradually increases every time Shock of Will is cast (initial multiplier 50%, increases by 20% every time, max multiplier 500%)",
+		"rangeId": null,
+		"levels": [
+			{
+				"spData": {
+					"maxChargeTime": 1,
+					"spCost": 100,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0
+			}
+		]
+	},
+	"skztxy_0": {
+		"tooltip": {
+			"zh": ["无敌，不可阻挡，不进行普通攻击；自身技力自然回复速度-1.0"],
+			"ja": ["無敵、ブロックしない、攻撃しない；SP自然回復速度-1"],
+			"en": ["Invincible, does not block or attack; SP regen -1"]
+		}
+	},
+	"skztxy_1_1": {
+		"tooltip": {
+			"zh": ["非技能期间，每10s，在场上预设位置召唤/刷新一个尊主的残影（期间持有静默)"],
+			"ja": ["10秒毎に指定の位置に<尊主的残影>一体を召喚する"],
+			"en": ["Every 10 seconds, summons a <尊主的残影> at pre-designated location"]
+		}
+	},
+	"skztxy_1_2": {
+		"tooltip": {
+			"zh": [
+				"特雷西斯，黑冠尊主第一形态被击倒/到达路径终点时，自身进入持续12.3s的重生，期间持有静默，结束后自身切换至第二形态"
+			],
+			"ja": [
+				"<「黒き王冠の主」テレシス>の第一形態が倒された又は防衛ラインに入った時、自身は12.3秒かけて再生して、第二形態へ移行"
+			],
+			"en": [
+				"When Theresis, Black Crowned Lord is defeated for the first time or enters Protection Objective, <特蕾西娅，黑冠圣贤> stops for 12.3, thereafter enters 2nd state"
+			]
+		}
+	},
+	"skztxy_2_1": {
+		"tooltip": {
+			"zh": [
+				"与特雷西斯，黑冠尊主的距离≤1.0/≤1.5/≤2.5/≤3.5/>3.5时，自身技力自然回复速度+5.0/+3.5/+3.0/+2.0/+1.0"
+			],
+			"ja": [
+				"テレシスとテレジアの距離が近いほど (≤1.0/≤1.5/≤2.5/≤3.5/>3.5) 、テレジアのSP回復速度+5.0/+3.5/+3.0/+2.0/+1.0"
+			],
+			"en": [
+				"The closer the distance between Theresis and Theresa (≤1.0/≤1.5/≤2.5/≤3.5/>3.5), Theresa gains increased SP regen (+5.0/+3.5/+3.0/+2.0/+1.0)"
+			]
+		}
+	},
+	"skztxy_2_2": {
+		"value": 7,
+		"tooltip": {
+			"zh": [
+				"特雷西斯，黑冠尊主第二形态被击倒时，自身对场上所有友方单位造成攻击力500%的{arts}伤害，随后退场；思维混乱时，额外召唤精英敌人（<v.value>个裹骸死士）"
+			],
+			"ja": [
+				"<「黒き王冠の主」テレシス>の第二形態が倒された時、味方全体に攻撃力500%の{arts}ダメージを与え、撤退する",
+				"思维混乱時、<捨身の死士><v.value>体召喚する"
+			],
+			"en": [
+				"When Theresis, Black Crowned Lord is defeated for the second time, <特蕾西娅，黑冠圣贤> does 500% of ATK as {arts} damage to all allied units and leaves the field.",
+				"If 思维混乱, summons <v.value> &lt;Deathveil Assassin&gt;"
+			]
+		}
+	},
+	"skztzs": {
+		"name_zh": "年代印痕",
+		"name_ja": "時代の爪痕",
+		"name_en": "Mark of Ages",
+		"desc_zh": "周围产生年代印痕，处于年代印痕中的友方单位持续受到凋亡损伤",
+		"desc_ja": "周囲に<時代の爪痕>を生み出す。<時代の爪痕>内にいる味方ユニットは壊死損傷を受け続ける",
+		"desc_en": "Creates Mark of Epoch in the surrounding area; allied units within the Mark of Epoch receive continuous Necrosis damage",
+		"rangeId": "x-4"
+	},
+	"skzddd_0": {
+		"value": 120,
+		"tooltip": {
+			"zh": ["出场<v.value>s后自动退场"],
+			"ja": ["<v.value>秒後自動撤退する"],
+			"en": ["Automatically retreats after <v.value>s"]
+		}
+	},
+	"skzddd_1": {
+		"tooltip": {
+			"zh": ["圣卫自动机进入自身所在地块时，令其立刻退场并触发自爆效果，随后自身立刻退场"],
+			"ja": [
+				"<聖衛のオートマトン>がぶつかった時、<圣卫坚盾>が消滅し、<聖衛のオートマトン>が即時倒される"
+			],
+			"en": [
+				"When a Holy Automaton comes into contact, the Holy Automaton is defeated instantly and &lt;Guardian Bulwark&gt; is removed"
+			]
+		}
+	},
+	"skzth_1": {
+		"tooltip": {
+			"zh": ["属于友方单位，可被友方单位治疗；嘲讽等级-1，不会被敌人攻击"],
+			"ja": ["味方ユニット扱い、味方から治癒可能；挑発レベル-1、敵から攻撃されない"],
+			"en": [
+				"Regarded as friendly unit, can be healed by allies; Taunt level -1, will not be attacked by enemies"
+			]
+		}
+	},
+	"skzth_2": {
+		"tooltip": {
+			"zh": ["每个在场的<尼卢火>使<奎隆>获得20%减伤（乘算叠加）"],
+			"ja": ["戦場にいる<尼卢火>1体ごとに<奎隆>の受ける{phys}/{arts}ダメージが20％減少（乗算）"],
+			"en": [
+				"Every <尼卢火> on field grants <奎隆> 20% Damage Resistance (stacks multiplicatively)"
+			]
+		}
+	},
+	"skzth_3": {
+		"tooltip": {
+			"zh": ["出场时流失100%生命值；出场后存在5s保护期，期间无法响应奎隆的【清火执】效果"],
+			"ja": ["HP0％の状態に出現する；出現後5秒間<奎隆>の【清火执】に応答しない"],
+			"en": [
+				"Spawns with 0% HP; For the first 5 seconds after appearing, does not respond to <奎隆>'s【清火执】"
+			]
+		}
+	},
+	"skzth_4": {
+		"tooltip": {
+			"zh": [
+				"出场50s后/生命值回满时退场；因持续时间结束退场时，令场上未受此效果影响的攻击力最高的干员攻击力-50%（不叠加，持续50s），并对攻击范围内的友方单位造成3500点{arts}伤害{ignore_stealth}{ignore_camou}"
+			],
+			"ja": [
+				"出現から50秒経つ又はHP全回復すると退場する；時間原因で退場する時、①最も攻撃力が高い味方の攻撃力を50秒50％減少する（既にこのデバフの効果を受けている味方は対象にならない）",
+				"②攻撃範囲内の味方ユニット全体に3500{arts}ダメージを与える{ignore_stealth}{ignore_camou}"
+			],
+			"en": [
+				"Retreats after HP is fully healed or after 50s has passed",
+				"If retreated by duration, ① applies a -50% Atk debuff to operator with highest ATK stat for 50s (ignores units with this debuff already)",
+				"② deals 3500 {arts} damage to all allied units within attack range {ignore_stealth}{ignore_camou}"
+			]
+		}
+	},
+	"boxnma_wake": {
+		"value": 50,
+		"tooltip": {
+			"zh": ["<v.value>s自后身退场并召唤压力舒缓帮手"],
+			"ja": ["<v.value>秒後撤退して<モヤモヤナクナール>を召喚する"],
+			"en": ["After <v.value>s, summons a <Stress-Relief Helper> and retreats"]
+		}
+	},
+	"sktok_cnnon": {
+		"name_zh": "吃盐坨子吧！",
+		"name_ja": "塩でも食ってろ！",
+		"name_en": "Eat Salt, Sucker!",
+		"desc_zh": "向前方发射炮弹造成物理溅射伤害，可以将周围1名重量小于等于<@ba.vup>3</>的地面敌人传送至爆炸中心",
+		"desc_ja": "前方に砲弾を放って物理範囲ダメージを与える。周囲一定範囲内の地面上にいる重量ランクが<@ba.vup>3</>以下の敵1体を爆発の中心地に送る",
+		"desc_en": "Fires a shell forward, dealing Physical splash damage; can launch a nearby ground enemy of <@ba.vup>3</> Weight or less to the center of the explosion",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 6,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_rgdysm_1": {
+		"name_zh": "雕伥",
+		"name_ja": "彫鬼",
+		"name_en": "Statuegeist",
+		"desc_zh": "消耗20点部署费用，使雕伥把嘴闭上一段时间，并停止吐出敌人",
+		"desc_ja": "コストを20消費して彫像器鬼の口を一定時間塞ぎ、敵の吐き出しを停止させる",
+		"desc_en": "Consumes 20 DP to force the Statuegeist to close its mouth and stopping spawning enemies for a period of time",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 1,
+					"initSp": 1,
+					"increment": 0.0
+				},
+				"duration": 150.0,
+				"blackboard": [
+					{
+						"key": "cost",
+						"value": 20.0
+					},
+					{
+						"key": "stun",
+						"value": 0.0
+					},
+					{
+						"key": "cnt",
+						"value": 1.0
+					},
+					{
+						"key": "interval",
+						"value": 1.0
+					},
+					{
+						"key": "enemy_key",
+						"value": 0.0,
+						"valueStr": "enemy_2101_dyspll"
+					}
+				]
+			}
+		]
+	},
+	"rgdysm_summon": {
+		"interval": 15,
+		"enemy_key": "enemy_2101_dyspll",
+		"beginAnimation": "Skill",
+		"tooltip": {
+			"zh": ["每隔<v.interval>秒根据地图预定路径召唤一个<v.enemy_key>；技能结束时立刻进行召唤"],
+			"ja": ["<v.interval>毎に<v.enemy_key>を召喚する；スキルが終わるとすぐ召喚を行う"],
+			"en": [
+				"Summons <v.enemy_key> every <v.interval> seconds; Immediately carries out summon when skill ends"
+			]
+		}
+	},
+	"rgcssm_summon": {
+		"interval": 30,
+		"enemy_key": "enemy_2105_dyrnge",
+		"tooltip": {
+			"zh": [
+				"激活后，每隔<v.interval>秒根据地图预定路径召唤一个<v.enemy_key>；技能结束时立刻进行召唤"
+			],
+			"ja": ["活性化後、<v.interval>毎に<v.enemy_key>を召喚する；スキルが終わるとすぐ召喚を行う"],
+			"en": [
+				"After activation, summons <v.enemy_key> every <v.interval> seconds; Immediately carries out summon when skill ends"
+			]
+		}
+	},
+	"rgdysm_gold": {
+		"name_zh": "雕伥",
+		"name_ja": "彫鬼",
+		"name_en": "Statuegeist",
+		"desc_zh": "击破额外获得4源石锭",
+		"desc_ja": "倒すと源石錐4個が貰える",
+		"desc_en": "Drops 4 gold upon defeat"
+	},
+	"rgdysm_buff": {
+		"name_zh": "EnemyAura",
+		"name_ja": "EnemyAura",
+		"name_en": "EnemyAura",
+		"desc_zh": "经过雕伥自身周围四格的敌人获得增益BUFF，攻击速度+50、移动速度+50%，持续15s（必须离开范围再次进入才能再次获取加成BUFF）。\n具有增益BUFF的敌人受到伤害时，若伤害来源并非具有标记BUFF的我方单位，受到的物理/法术伤害将降低75%",
+		"desc_ja": "彫鬼の周囲4マス以内の敵はバフを獲得する：攻撃速度+50、移動速度+50%、15秒持続（効果範囲を離れて再進入することでバフを再獲得可能）。\nバフ状態の敵がダメージを受けた際、そのダメージ源がマーキングバフを持つ味方ユニットでない場合、受ける物理/術ダメージが75%減少する。",
+		"desc_en": "Grants a buff to enemies within skill range, granting ASPD +50, Movespeed +50% for 15s (target must re-enter skill range in order to receive buff benefits again\nEnemies with this buff receive 75% less damage from unmarked friendly units",
+		"rangeId": "x-5"
+	},
+	"rgdysm_buff_char": {
+		"name_zh": "CharAura",
+		"name_ja": "CharAura",
+		"name_en": "CharAura",
+		"desc_zh": "对范围内的我方单位提供标记BUFF（受可选性影响，无法无视迷彩）",
+		"desc_ja": "範囲内の味方ユニットにマーキングバフを付与する（迷彩無視）",
+		"desc_en": "Grants a marking buff to friendly units within range (ignores camouflage)",
+		"rangeId": "x-5"
+	},
+	"sktok_dydfst_1": {
+		"name_zh": "谤天",
+		"name_ja": "謗天",
+		"name_en": "Slandering Heaven",
+		"desc_zh": "每隔一段时间，对明烛台上的干员劈下落雷，对目标及目标周围四格的我方单位造成1000点法术伤害。落雷每劈下一次，下一次造成的伤害会增加25％",
+		"desc_ja": "一定時間ごとに、明燭台の上にいるオペレーターに落雷させ、対象とその隣接4マス内の味方ユニットに1000の術ダメージを与える。落雷するたびに、次の落雷の与ダメージ+25%",
+		"desc_en": "Calls down lightning on the Operator atop the Candle Stand at regular intervals, dealing 1000 Arts damage to the target and allied units in the 4 tiles around the target; each lightning strike causes the next strike to deal 25% more damage",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 5,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "addition_scale",
+						"value": 0.25
+					},
+					{
+						"key": "atk_scale",
+						"value": 1.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_dydfst_2": {
+		"name_zh": "迎雷",
+		"name_ja": "迎雷",
+		"name_en": "Amidst Thunder",
+		"desc_zh": "每隔一段时间，对明烛台上的干员劈下落雷，对该干员造成其40％最大生命值的真实伤害",
+		"desc_ja": "一定時間ごとに、明燭台の上にいるオペレーターに落雷させ、対象にオペレーター自身の最大HPの40%の確定ダメージを与える",
+		"desc_en": "Calls down lightning on the Operator atop the Candle Stand at regular intervals, dealing 40% of the target's Max HP as True damage",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 5,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "hp_ratio",
+						"value": 0.4
+					},
+					{
+						"key": "atk_scale",
+						"value": 1.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_dydfst_3": {
+		"name_zh": "蔑震",
+		"name_ja": "蔑震",
+		"name_en": "Defying Quakes",
+		"desc_zh": "每隔一段时间，对明烛台上的干员劈下落雷，对该干员造成其100％攻击力的物理伤害",
+		"desc_ja": "一定時間ごとに、明燭台の上にいるオペレーターに落雷させ、対象にオペレーター自身の攻撃力の100%の物理ダメージを与える",
+		"desc_en": "Calls down lightning on the Operator atop the Candle Stand at regular intervals, dealing 100% of the target's ATK as Physical damage",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 5,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "atk_ratio",
+						"value": 1.0
+					},
+					{
+						"key": "atk_scale",
+						"value": 1.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_dydfst_4": {
+		"name_zh": "赴陨",
+		"name_ja": "赴隕",
+		"name_en": "To the Fall",
+		"desc_zh": "对明烛台上的干员造成600点法术伤害，每有4点源石锭，额外造成1次伤害",
+		"desc_ja": "明燭台の上にいるオペレーターに600の術ダメージを与え、所持中の源石錐4個につき、追加でもう1回ダメージを与える",
+		"desc_en": "Deals 600 Arts damage to the Operator atop the Candle Stand; for every 4 Originium Ingots owned, deals 1 additional instance of damage",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 30,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "damage_value",
+						"value": 600.0
+					},
+					{
+						"key": "times",
+						"value": 1.0
+					},
+					{
+						"key": "each_gold_time",
+						"value": 4.0
+					},
+					{
+						"key": "interval",
+						"value": 0.4
+					}
+				]
+			}
+		]
+	},
+	"sktok_dydfst_5": {
+		"name_zh": "斥洪",
+		"name_ja": "斥洪",
+		"name_en": "Against the Flood",
+		"desc_zh": "明烛台上的干员更容易受到攻击，且受到的物理和法术伤害增加50%",
+		"desc_ja": "明燭台の上にいるオペレーターは敵に狙われやすくなり、かつ受ける物理・術ダメージ+50%",
+		"desc_en": "The Operator atop the Candle Stand is more likely to be attacked, and takes 50% more Physical and Arts damage",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 1,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "damage_scale",
+						"value": 1.5
+					},
+					{
+						"key": "taunt_level",
+						"value": 1.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_dynbox": {
+		"name_zh": "诱人珍宝",
+		"name_ja": "財宝のいざない",
+		"name_en": "Alluring Treasures",
+		"desc_zh": "击破额外获得2源石锭",
+		"desc_ja": "倒されると戦闘勝利報酬に源石錐を2個追加",
+		"desc_en": "Gives +2 Originium Ingots when defeated",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_dyrbox": {
+		"name_zh": "刺人珍宝",
+		"name_ja": "財宝に刺あり",
+		"name_en": "Spiky Treasures",
+		"desc_zh": "反弹部分受到的伤害，击破额外获得5源石锭",
+		"desc_ja": "被ダメージの一部を攻撃してきた対象にも与える\n倒されると戦闘勝利報酬に源石錐を4個追加",
+		"desc_en": "Reflect some damage taken, gives +4 Originium Ingots when defeated",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_dysbox": {
+		"name_zh": "极诱人珍宝",
+		"name_ja": "財宝の蕩めき",
+		"name_en": "Really Alluring Treasures",
+		"desc_zh": "击破额外获得10源石锭",
+		"desc_ja": "倒されると戦闘勝利報酬に源石錐を10個追加",
+		"desc_en": "Gives +10 Originium Ingots when defeated",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "enemy_key",
+						"value": 0.0,
+						"valueStr": "enemy_2106_dyremy"
+					}
+				]
+			}
+		]
+	},
+	"sktok_radian_3": {
+		"name_zh": "手牵手",
+		"name_ja": "ハンドインハンド",
+		"name_en": "Hand in Hand",
+		"desc_zh": "※作为地图装置出现的桑特拉也可以发动协同攻击或引发其他桑特拉发动协同攻击，但不会响应电弧的技能也不视为电弧的召唤物",
+		"desc_ja": "他のサントラと連携攻撃発動できるが、レイディアンのスキルには効果なし、レイディアンの召喚物とカウントされない",
+		"desc_en": "Can synchronise with other <Center>s to attack but not recognised as Raidian's summon and is not affected by Raidian's skill",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "attack@token_radian_tower3_s_3[normal_aoe].max_target",
+						"value": 0.0
+					},
+					{
+						"key": "talent@prism_max_target",
+						"value": 0.0
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "attack@token_radian_tower3_s_3[normal_aoe].max_target",
+						"value": 0.0
+					},
+					{
+						"key": "talent@prism_max_target",
+						"value": 0.0
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "attack@token_radian_tower3_s_3[normal_aoe].max_target",
+						"value": 0.0
+					},
+					{
+						"key": "talent@prism_max_target",
+						"value": 0.0
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "attack@token_radian_tower3_s_3[normal_aoe].max_target",
+						"value": 0.0
+					},
+					{
+						"key": "talent@prism_max_target",
+						"value": 0.0
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "attack@token_radian_tower3_s_3[normal_aoe].max_target",
+						"value": 0.0
+					},
+					{
+						"key": "talent@prism_max_target",
+						"value": 0.0
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "attack@token_radian_tower3_s_3[normal_aoe].max_target",
+						"value": 0.0
+					},
+					{
+						"key": "talent@prism_max_target",
+						"value": 0.0
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "attack@token_radian_tower3_s_3[normal_aoe].max_target",
+						"value": 0.0
+					},
+					{
+						"key": "talent@prism_max_target",
+						"value": 0.0
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "attack@token_radian_tower3_s_3[normal_aoe].max_target",
+						"value": 0.0
+					},
+					{
+						"key": "talent@prism_max_target",
+						"value": 0.0
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "attack@token_radian_tower3_s_3[normal_aoe].max_target",
+						"value": 0.0
+					},
+					{
+						"key": "talent@prism_max_target",
+						"value": 0.0
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "attack@token_radian_tower3_s_3[normal_aoe].max_target",
+						"value": 0.0
+					},
+					{
+						"key": "talent@prism_max_target",
+						"value": 0.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_mjcsdw": {
+		"name_zh": "破茧倒计时",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "可以阻挡月光",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 999,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "sp",
+						"value": 1.0
+					},
+					{
+						"key": "interval",
+						"value": 1.0
+					},
+					{
+						"key": "sp_moon",
+						"value": 1.0
+					},
+					{
+						"key": "damage_resistance",
+						"value": 0.8
+					},
+					{
+						"key": "sp_warning",
+						"value": 900.0
+					},
+					{
+						"key": "show_fx",
+						"value": 1.0
+					},
+					{
+						"key": "branch_id",
+						"value": 0.0,
+						"valueStr": "enemy_mjcsdw"
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 999,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "sp",
+						"value": 1.0
+					},
+					{
+						"key": "interval",
+						"value": 1.0
+					},
+					{
+						"key": "sp_moon",
+						"value": 1.0
+					},
+					{
+						"key": "damage_resistance",
+						"value": 0.8
+					},
+					{
+						"key": "sp_warning",
+						"value": 900.0
+					},
+					{
+						"key": "show_fx",
+						"value": 1.0
+					},
+					{
+						"key": "branch_id",
+						"value": 0.0,
+						"valueStr": "enemy_mjcsdw"
+					}
+				]
+			}
+		]
+	},
+	"sktok_rgcssm": {
+		"name_zh": "古雕伥",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "消耗20点部署费用，使古雕伥把嘴闭上一段时间，并停止吐出敌人",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 1,
+					"initSp": 1,
+					"increment": 0.0
+				},
+				"duration": 150.0,
+				"blackboard": [
+					{
+						"key": "cost",
+						"value": 20.0
+					},
+					{
+						"key": "stun",
+						"value": 0.0
+					},
+					{
+						"key": "cnt",
+						"value": 1.0
+					},
+					{
+						"key": "talent@interval",
+						"value": 20.0
+					},
+					{
+						"key": "enemy_key",
+						"value": 0.0,
+						"valueStr": "enemy_1303_mhshep_2"
+					},
+					{
+						"key": "attack@enemy_key",
+						"value": 0.0,
+						"valueStr": "enemy_1303_mhshep_2"
+					}
+				]
+			}
+		]
+	},
+	"sktok_shsbox": {
+		"name_zh": "极诱人珍宝",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "击破额外获得10源石锭",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "branch_id",
+						"value": 0.0,
+						"valueStr": "shsbox"
+					}
+				]
+			}
+		]
+	},
+	"sktok_shnbox": {
+		"name_zh": "诱人珍宝",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "击破额外获得2源石锭",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_shrbox": {
+		"name_zh": "刺人植物",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "反弹部分受到的伤害，击破额外获得5源石锭",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_shtlbx": {
+		"name_zh": "“款到出货”",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "消耗50点部署费用开启，战斗后获得1个零件",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 20,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "cost",
+						"value": 50.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_tree": {
+		"name_zh": "天然隐蔽",
+		"name_ja": "きのこガード",
+		"name_en": "Natural Camouflage",
+		"desc_zh": "相邻的我方单位防御<@ba.vup>提升</>；被<罗德岛临时雇员>清理后成为可部署的远程位",
+		"desc_ja": "隣接4マスにいる味方ユニットの防御力<@ba.vup>上昇</>\n<伐採作業員>の伐採後、オペレーター配置可能な遠距離マスになる",
+		"desc_en": "<@ba.vup>Increases</> the DEF of adjacent allied units; Aftering being cleared by a [Rhodes Island Temporary Employee], turns into a deployable Ranged tile",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": "x-5",
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 0.0,
+				"blackboard": [
+					{
+						"key": "def",
+						"value": 150.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_shmbmb": {
+		"name_zh": "全域信息失真",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "对全场我方单位造成少量法术伤害，并使源阶方损失8%生命",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 25,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": -1.0,
+				"blackboard": [
+					{
+						"key": "scale",
+						"value": 0.2
+					},
+					{
+						"key": "hp_ratio",
+						"value": 0.08
+					}
+				]
+			}
+		]
+	},
+	"shmbmb_1": {
+		"tooltip": {
+			"zh": [
+				"持续流失生命值，可被我方治疗；嘲讽等级1，不会被敌人攻击",
+				"每0.5秒触发一次，每次触发使自身受到最大生命值(2%+已触发次数×0.1%)的无来源真实伤害（已触发次数不包括当次，参与计算的上限为30，也即达到上限后每次触发使自身受到5%最大生命值的无来源真实伤害）"
+			],
+			"ja": ["継続的にHPが減少し、味方から治癒可能；挑発レベル1、敵から攻撃されない"],
+			"en": [
+				"Continuously loses health, but can be healed by allies; Taunt level 1, will not be attacked by enemies"
+			]
+		}
+	},
+	"shmbmb_sp":{
+		"tooltip": {
+			"zh": [
+				"受到来自我方的技力调整值时，取消此技力调整值"
+			],
+			"ja": [],
+			"en": [
+			]
+		}
+	},
+	"shmbmb_explode": {
+		"tooltip": {
+			"zh": [
+				"生命值归0前，记录自身当前攻击力，随后（使用敌方阵营索敌）使全场范围内的所有我方单位（中点判定，不受迷彩制约）延迟0.8秒后受到记录攻击力100%的预计算无来源无途径法术普通伤害"
+			],
+			"ja": [""],
+			"en": [""]
+		}
+	},
+	"sktok_shchst": {
+		"name_zh": "“我的了！”",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "击破后，可部署干员偷取1-2个商店物品，部署的干员无法再部署",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_shfort": {
+		"name_zh": "\"危朽\"",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "会被“玻利瓦尔，症结之核”释放的“灾厄之口”转化为“崩解”",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_shruin": {
+		"name_zh": "\"崩解\"",
+		"name_ja": "",
+		"name_en": "",
+		"desc_zh": "会被“玻利瓦尔，症结之核”释放的“灾厄之口”摧毁",
+		"desc_ja": "",
+		"desc_en": "",
+		"skillType": "PASSIVE",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 0,
+					"spCost": 0,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": -1.0,
+				"blackboard": []
+			}
+		]
+	},
+	"sktok_prison": {
+		"name_zh": "启动禁锢！",
+		"name_ja": "禁固機能起動！",
+		"name_en": "Lock 'em Up!",
+		"desc_zh": "消耗<@ba.vup>5</>点部署费用，使范围内目标<$ba.stun>晕眩</><@ba.vup>{stun}</>秒，并立即进入禁锢状态（不会重置禁锢状态敌人的攻击计数）",
+		"desc_ja": "コスト<@ba.vup>5</>で使用可能、範囲内の敵全員を<@ba.vup>{stun}</>秒間<$ba.stun>スタン</>させ、禁固状態にする（すでに禁固状態中の敵の攻撃回数はリセットされない）",
+		"desc_en": "Consumes <@ba.vup>5</> DP to immediately <$ba.stun>Stun</> all targets within range for <@ba.vup>{stun}</> seconds and Imprison them (Will not reset the attack count of Imprisoned enemies)",
+		"skillType": "MANUAL",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": "3-15",
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 25,
+					"initSp": 0,
+					"increment": 1.0
+				},
+				"duration": 0.0,
+				"blackboard": [
+					{
+						"key": "stun",
+						"value": 2.0
+					},
+					{
+						"key": "cost",
+						"value": 5.0
+					}
+				]
+			}
+		]
+	},
+	"sktok_xdice1": {
+		"name_zh": "雪崩",
+		"name_ja": "雪崩",
+		"name_en": "Avalanche",
+		"desc_zh": "对禁区内所有敌人造成真实伤害并<@ba.vup>特大力地</>推动；\\n对禁区内所有我方单位造成真实伤害并<@ba.vup>推动一格</>，若<@ba.vup>无法推动</>则造成更多真实伤害并晕眩;\\n<@ba.rem>推动方向为圣女像所指朝向</>",
+		"desc_ja": "警告エリア内の敵全員に確定ダメージを与え、<@ba.vup>極めて力強く</>突き飛ばす。\n警告エリア内の味方全員を<@ba.vup>1マス突き飛ばす</>。突き飛ばす先が配置不可で<@ba.vup>突き飛ばせない</>場合、より多くの確定ダメージを与え、さらに数秒スタンさせる。\n<@ba.rem>突き飛ばす方向は巫女像の向きに準じる</>",
+		"desc_en": "Deals True damage to all enemies in Avalanche Area and pushes them <@ba.vup>tremendously</>;\ndeals True damage to all allied units in Avalanche Area and pushes them by <@ba.vup>one tile</>, if they <@ba.vup>cannot be pushed</>, deals more True damage and inflicts Stun; \n<@ba.rem>Operators are pushed in the Saintess Statue's pointing direction</>",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": 8,
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 15,
+					"initSp": 5,
+					"increment": 0.0
+				},
+				"duration": 2.0,
+				"blackboard": [
+					{
+						"key": "sp_ratio",
+						"value": 0.8
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 15,
+					"initSp": 0,
+					"increment": 0.0
+				},
+				"duration": 2.0,
+				"blackboard": [
+					{
+						"key": "sp_ratio",
+						"value": 0.8
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 15,
+					"initSp": 8,
+					"increment": 0.0
+				},
+				"duration": 2.0,
+				"blackboard": [
+					{
+						"key": "sp_ratio",
+						"value": 0.8
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": 8,
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 15,
+					"initSp": 12,
+					"increment": 0.0
+				},
+				"duration": 2.0,
+				"blackboard": [
+					{
+						"key": "sp_ratio",
+						"value": 0.8
+					}
+				]
+			}
+		]
+	},
+	"sktok_vgctrl": {
+		"name_zh": "复仇黑手",
+		"name_ja": "報復の爪痕",
+		"name_en": "Vengeful Mafioso",
+		"desc_zh": "触发复仇状态",
+		"desc_ja": "復讐開始",
+		"desc_en": "Triggers the Vengeance status",
+		"skillType": "AUTO",
+		"durationType": "NONE",
+		"spType": "INCREASE_WITH_TIME",
+		"levels": [
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 500,
+					"initSp": 0,
+					"increment": 3.0
+				},
+				"duration": 35.0,
+				"blackboard": [
+					{
+						"key": "max_hp",
+						"value": 0.0
+					},
+					{
+						"key": "atk",
+						"value": 0.2
+					},
+					{
+						"key": "def",
+						"value": 0.15
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 500,
+					"initSp": 300,
+					"increment": 3.0
+				},
+				"duration": 35.0,
+				"blackboard": [
+					{
+						"key": "max_hp",
+						"value": 0.0
+					},
+					{
+						"key": "atk",
+						"value": 0.2
+					},
+					{
+						"key": "def",
+						"value": 0.15
+					}
+				]
+			},
+			{
+				"rangeId": null,
+				"spData": {
+					"spType": "INCREASE_WITH_TIME",
+					"levelUpCost": null,
+					"maxChargeTime": 1,
+					"spCost": 500,
+					"initSp": 400,
+					"increment": 3.0
+				},
+				"duration": 35.0,
+				"blackboard": [
+					{
+						"key": "max_hp",
+						"value": 0.0
+					},
+					{
+						"key": "atk",
+						"value": 0.2
+					},
+					{
+						"key": "def",
+						"value": 0.15
+					}
+				]
+			}
+		]
+	},
+	"vgctrl_buff": {
+		"type": "buff",
+		"effects": {
+			"targets": ["exclude:enemy_1283_sgkill|enemy_1283_sgkill_2"],
+			"activeTargets": [],
+			"mods": [
+				{ "key": "atk", "value": 0.2, "order": "initial", "mode": "mul" },
+				{ "key": "def", "value": 0.15, "order": "initial", "mode": "mul" }
+			],
+			"stackType": "add",
+			"maxCount": 1
+		},
+		"tooltip": null
+	},
+	"vgctrl_buff_sgkill": {
+		"type": "buff",
+		"effects": {
+			"targets": ["enemy_1283_sgkill", "enemy_1283_sgkill_2"],
+			"activeTargets": [],
+			"mods": [
+				{ "key": "atk", "value": 0.35, "order": "initial", "mode": "mul" },
+				{ "key": "def", "value": 0.3, "order": "initial", "mode": "mul" },
+				{ "key": "aspd", "value": 50, "order": "final", "mode": "add" }
+			],
+			"stackType": "add",
+			"maxCount": 1
+		},
+		"tooltip": null
+	}
+}
