@@ -164,7 +164,7 @@ export class GameManager {
 	private setTerrainEventActive(event: GameManager['terrainEvents'][number], active: boolean) {
 		event.triggered = active;
 		if (active) {
-			this.updateMazeLayout(event.position, Number.POSITIVE_INFINITY);
+			this.updateMazeLayout(event.position, GameConfig.MOUNTAIN_PATH_WEIGHT);
 		} else {
 			this.restoreMazeLayout(event.position);
 		}

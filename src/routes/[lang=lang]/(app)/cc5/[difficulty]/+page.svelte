@@ -37,6 +37,12 @@
 	$: contractGroups = ((contractsData as Record<string, { groups: ContractGroup[] }>)[
 		data.mapConfig?.levelId
 	]?.groups ?? []) as ContractGroup[];
+	// PRTS Map (map.ark-nights.com) page for each stage file.
+	const PRTS_MAP_URLS: Record<string, string> = {
+		'level_crisis_v2_05-01':
+			'https://map.ark-nights.com/map/level_crisis_v2_05-01_crisis_v2_season_5_1'
+	};
+	$: prtsMapUrl = PRTS_MAP_URLS[data.mapConfig?.levelId];
 	$: contractById = new Map(contractGroups.flatMap((g) => g.contracts).map((c) => [c.id, c]));
 
 	let selectedContractIds: string[] = [];
@@ -165,6 +171,15 @@
 	<div class="max-w-5xl mx-auto px-2">
 		<div class="flex items-baseline justify-between flex-wrap gap-2 px-2 mb-4">
 			<h1 class="text-xl font-bold">{data.mapConfig?.name_ja}</h1>
+			{#if prtsMapUrl}
+				<a
+					href={prtsMapUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-sm text-blue-400 hover:text-blue-300 underline"
+					>PRTS Map でこのステージを見る ↗</a
+				>
+			{/if}
 		</div>
 
 		{#if contractGroups.length}

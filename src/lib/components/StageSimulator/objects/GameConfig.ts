@@ -31,6 +31,10 @@ export class GameConfig {
 	// CC5 05-01 "印字" mechanic: which of the 16 character tiles the player has
 	// chosen to become the (permanent, from triggerTime onward) highland
 	// obstacle. Null means no stage-scripted terrain event is active.
+	// Path weight of the 「山」 tile once stamped. Finite (same as player
+	// roadblocks) so ground enemies detour around it when another route
+	// exists, but walk through it when it sits on a path they must take.
+	static MOUNTAIN_PATH_WEIGHT = 1000;
 	static terrainEventOverride: {
 		position: { row: number; col: number };
 		triggerTime: number;

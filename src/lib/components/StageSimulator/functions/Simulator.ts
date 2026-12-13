@@ -277,7 +277,7 @@ class GameSimManager {
 		for (const event of this.terrainEvents) {
 			if (event.triggered || this.runtime.scaledElapsedTime < event.triggerTime) continue;
 			event.triggered = true;
-			this.updateMazeLayout(event.position, Number.POSITIVE_INFINITY);
+			this.updateMazeLayout(event.position, GameConfig.MOUNTAIN_PATH_WEIGHT);
 		}
 	}
 
