@@ -18,6 +18,8 @@ export const contractEffects = writable([]);
 // CC5 05-01 "印字" mechanic: which of the 16 character tiles the player wants
 // to treat as the eventual highland tile. Null until the user picks one.
 export const selectedHighlandPosition = writable(null);
+// Which stamp (0 = first) turns the chosen tile into the mountain.
+export const selectedHighlandStampIndex = writable(0);
 
 // Routes enabled hidden groups into compileHiddenGroups via
 // level_hidden_group_enable, which both spawns and counts their enemies.

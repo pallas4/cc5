@@ -16,7 +16,8 @@
 		otherBuffsList,
 		enabledHiddenGroups,
 		contractEffects,
-		selectedHighlandPosition
+		selectedHighlandPosition,
+		selectedHighlandStampIndex
 	} from '../stores';
 
 	export let data: PageData;
@@ -107,20 +108,8 @@
 			(t) => t.type === 'Highland'
 		);
 		selectedHighlandPosition.set(defaultHighland?.position ?? null);
+		selectedHighlandStampIndex.set(0);
 	}
-
-	// Feed the player's tile choice into the simulator (GameManager/GameSimManager
-	// both read GameConfig.terrainEventOverride when constructed).
-	$: GameConfig.setValue(
-		'terrainEventOverride',
-		$selectedHighlandPosition && data.mapConfig?.terrainEventTiming
-			? {
-					position: $selectedHighlandPosition,
-					triggerTime: data.mapConfig.terrainEventTiming.triggerTime,
-					interval: data.mapConfig.terrainEventTiming.interval ?? null
-			  }
-			: null
-	);
 
 	// Stamp schedule: first at triggerTime, then every interval seconds.
 	$: stampTiming = data.mapConfig?.terrainEventTiming;
@@ -129,6 +118,22 @@
 		: stampTiming.interval
 		? Array.from({ length: 8 }, (_, i) => stampTiming.triggerTime + i * stampTiming.interval)
 		: [stampTiming.triggerTime];
+	// Time the chosen stamp creates the mountain.
+	$: mountainTime = stampTimes[$selectedHighlandStampIndex] ?? stampTimes[0];
+
+	// Feed the player's choice into the simulator (GameManager/GameSimManager
+	// both read GameConfig.terrainEventOverride when constructed).
+	$: GameConfig.setValue(
+		'terrainEventOverride',
+		$selectedHighlandPosition && stampTiming
+			? {
+					position: $selectedHighlandPosition,
+					triggerTime: mountainTime,
+					interval: stampTiming.interval ?? null,
+					stampStartTime: stampTiming.triggerTime
+			  }
+			: null
+	);
 
 	let elapsed = 0;
 	let unsubscribeElapsed: () => unknown = () => undefined;
@@ -160,6 +165,10 @@
 	function selectHighlandTile(event: Event) {
 		const value = (event.target as HTMLSelectElement).value;
 		selectedHighlandPosition.set(value ? JSON.parse(value) : null);
+	}
+
+	function selectHighlandStamp(event: Event) {
+		selectedHighlandStampIndex.set(Number((event.target as HTMLSelectElement).value));
 	}
 </script>
 
@@ -284,10 +293,27 @@
 						</option>
 					{/each}
 				</select>
+				{#if stampTimes.length > 1}
+					<label class="ml-3 text-sm">
+						作成する判子:
+						<select
+							class="bg-neutral-700 rounded px-2 py-1 ml-1"
+							value={String($selectedHighlandStampIndex)}
+							on:change={selectHighlandStamp}
+						>
+							{#each stampTimes as time, i}
+								<option value={String(i)}>{i + 1}回目（{time}秒）</option>
+							{/each}
+						</select>
+					</label>
+				{/if}
 				<p class="text-xs text-neutral-400 mt-1">
-					マス名はPRTS Mapと同じ表記です（例: C2）。このシミュレーターの画面上では下の行がA、上の行がHになります。実際の戦闘では16マス全てに判子が一定間隔で落ちますが、このシミュレーターでは山(進行不可の高台マス)になるマスを1つ指定して再現します。
-					選択したマスにはカウントダウンと水色の輪郭（予告）が表示され、開始{data.mapConfig
-						.terrainEventTiming?.triggerTime}秒後に実際の山(茶色のマーカー)へ変わり、地上の敵はそのマスへ進行できず迂回するようになります。
+					マス名はPRTS Mapと同じ表記です（例: C2）。このシミュレーターの画面上では下の行がA、上の行がHになります。実際の戦闘では16マス全てに判子が一定間隔で落ちますが、このシミュレーターでは山(高台)になるマスを1つと、山を作る判子の回を指定して再現します。
+					選択したマスにはカウントダウンと水色の輪郭（予告）が表示され、開始{mountainTime}秒後に実際の山(茶色のマーカー)へ変わります。地上の敵は迂回できる場合は山を避け、迂回路がない場合はそのマスを通り抜けます。
+				</p>
+				<p class="text-xs text-amber-300 mt-1">
+					※実際のゲームでは、＜抜山＞が山のマスとつながった字枠マスのどこかにいると印字が不発になり、山は作られません。攻略では減速などで抜山をそのマスに入れないことが前提のため、このシミュレーターでは抜山がいても指定した判子で山を作成します。
+					また、＜雲中墨賊・蝕＞による文字の回収、＜挟潮・来＞による「兵」の書き込み、味方オペレーターによる不発も再現していません。
 				</p>
 			</div>
 		{/if}
@@ -303,7 +329,14 @@
 					<span class="text-neutral-400 text-xs ml-2">(経過 {elapsed.toFixed(1)}秒)</span>
 				</p>
 				<p class="text-xs text-neutral-400 mt-1">
-					{stampTimes.map((t, i) => `${i + 1}回目 ${t}秒`).join(' / ')}{stampTiming?.interval
+					{stampTimes
+						.map(
+							(t, i) =>
+								`${i + 1}回目 ${t}秒${
+									$selectedHighlandPosition && i === $selectedHighlandStampIndex ? '（山を作成）' : ''
+								}`
+						)
+						.join(' / ')}{stampTiming?.interval
 						? ` / 以降${stampTiming.interval}秒ごと`
 						: ''}。判子が落ちた瞬間、マップ上の16マスのラベルがオレンジ色に光ります。
 				</p>
@@ -315,7 +348,7 @@
 
 		{#key `${data.mapConfig?.levelId}:${JSON.stringify($enabledHiddenGroups)}:${JSON.stringify(
 			[...selectedContractIds].sort()
-		)}:${JSON.stringify($selectedHighlandPosition)}`}
+		)}:${JSON.stringify($selectedHighlandPosition)}:${$selectedHighlandStampIndex}`}
 			<EnemyWaves
 				mapConfig={data.mapConfig}
 				enemies={moddedEnemies}

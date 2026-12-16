@@ -37,8 +37,11 @@ export class GameConfig {
 	static MOUNTAIN_PATH_WEIGHT = 1000;
 	static terrainEventOverride: {
 		position: { row: number; col: number };
+		// Time the mountain is created (the chosen stamp).
 		triggerTime: number;
 		interval?: number | null;
+		// Time of the first stamp; stamps before triggerTime still flash.
+		stampStartTime?: number;
 	} | null = null;
 
 	static subscribe(key: string, callback) {

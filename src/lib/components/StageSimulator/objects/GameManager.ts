@@ -53,6 +53,7 @@ export class GameManager {
 	terrainEvents: Array<{
 		position: Position;
 		triggerTime: number;
+		stampStartTime: number;
 		interval: number | null;
 		triggered: boolean;
 		marker: THREE.Object3D | null;
@@ -140,6 +141,7 @@ export class GameManager {
 		this.terrainEvents = events.map((event) => ({
 			position: event.position,
 			triggerTime: event.triggerTime,
+			stampStartTime: event.stampStartTime ?? event.triggerTime,
 			interval: event.interval ?? null,
 			triggered: false,
 			marker: null,
@@ -155,10 +157,10 @@ export class GameManager {
 		this.syncTerrainEvents(true);
 	}
 
-	private stampIndexAt(time: number, event: { triggerTime: number; interval: number | null }) {
-		if (time < event.triggerTime) return -1;
+	private stampIndexAt(time: number, event: { stampStartTime: number; interval: number | null }) {
+		if (time < event.stampStartTime) return -1;
 		if (!event.interval) return 0;
-		return Math.floor((time - event.triggerTime) / event.interval);
+		return Math.floor((time - event.stampStartTime) / event.interval);
 	}
 
 	private setTerrainEventActive(event: GameManager['terrainEvents'][number], active: boolean) {
